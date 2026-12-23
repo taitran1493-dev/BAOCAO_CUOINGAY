@@ -659,7 +659,6 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 <script>
 const SNAPSHOT = {"data":"\"Dấu thời gian\",\"TVBH (Mã | Họ tên)\",\"Ngày ghi nhận\",\"FB bài\",\"Story\",\"FB Reels\",\"TikTok video\",\"Zalo bài\",\"Zalo chăm KH\",\"Livestream\",\"Seeding ngày\",\"Tương tác đúng tệp\",\"Website/Form\",\"Đi thị trường\",\"Trường lái/ĐK/Gara/Phụ kiện\",\"Xin giới thiệu\",\"Cafe/đối tác\",\"DN/Sự kiện\",\"Chăm KH cũ TT\",\"Link/bằng chứng\",\"Ngân sách quảng cáo hiện tại trong tháng (VNĐ)\"\n\"10/31/2026 10:06:38\",\"PT30 | Nguyễn Nhật Quỳnh\",\"10/31/2026\",\"1\",\"1\",\"1\",\"1\",\"2\",\"5\",\"1\",\"5\",\"5\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"2\",\"\",\"\"\n\"11/3/2026 9:15:45\",\"PT28 | Lê Trọng Nghĩa\",\"11/3/2026\",\"3\",\"3\",\"3\",\"2\",\"3\",\"4\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"","key":"\"PHÒNG KINH DOANH 2\",\"PHÒNG KINH DOANH 1\",\"PHÒNG KINH DOANH 3\"\n\"PT13 | Trần Thế Tài\",\"PT07 | Nguyễn Quốc Đại\",\"PT21 | Phan Văn Quy\"\n\"PT17 | Từ Quốc Khoa\",\"PT10 | Lương Văn Phụng\",\"PT22 | Mai Thị Quỳnh Diễm\"","at":"10:31 16/11/2026"};
 const SHEET_ID = '1MKogwivNMhcznr01LBG71b4Es5keuPvO87EUCl9vKx8';
-const KPI_SHEET_ID = '11RSVWq7FDbPxWSCpwOhWZY9teNdcF3VhxTKuxv9jHG0';
 
 const GROUPS = {
   online:{label:'Nội dung online',      short:'Online'},
@@ -889,7 +888,15 @@ function setSync(state, text){
 function syncWeeklyTargetsFromSheet(rows){
   if (!rows || rows.length < 40) return;
   const parseKpiNum = v => {
-    const s = String(v ?? '').replace(/\./g, '').replace(',', '.').trim();
+    let s = String(v ?? '').trim();
+    if (!s) return 0;
+    if (s.includes(',') && s.includes('.')){
+      s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+    } else if (s.includes(',')){
+      s = /,\d{1,2}$/.test(s) ? s.replace(',', '.') : s.replace(/,/g, '');
+    } else if (s.includes('.')){
+      s = /\.\d{1,2}$/.test(s) ? s : s.replace(/\./g, '');
+    }
     const n = parseFloat(s);
     return isFinite(n) ? n : 0;
   };
@@ -916,7 +923,7 @@ async function load(manual){
     const [d, k, kpiRes] = await Promise.all([
       loadSheet('Data', SHEET_ID),
       loadSheet('KEY', SHEET_ID),
-      loadSheet('KPI_TUAN', KPI_SHEET_ID).catch(() => null)
+      loadSheet('KPI_TUAN', SHEET_ID).catch(() => null)
     ]);
     if (kpiRes && kpiRes.rows) syncWeeklyTargetsFromSheet(kpiRes.rows);
     build(d.rows, k.rows);
@@ -1343,8 +1350,7 @@ function renderControls(){
 
   $('#footInfo').innerHTML = `${D.raw.length} lượt nộp · ${D.recs.length} báo cáo ngày` +
     (D.fixedCount ? ` · <span title="Ngày ghi nhận bị nhập sai định dạng hoặc năm; đã tự suy ra từ thời điểm nộp">${D.fixedCount} lượt đã tự hiệu chỉnh ngày</span>` : '') +
-    ` · <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit" target="_blank" rel="noopener">Sheet Data</a>` +
-    ` · <a href="https://docs.google.com/spreadsheets/d/${KPI_SHEET_ID}/edit" target="_blank" rel="noopener">Sheet Chỉ tiêu</a>`;
+    ` · <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit" target="_blank" rel="noopener">Mở Google Sheet</a>`;
 }
 
 function render(){
