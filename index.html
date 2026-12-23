@@ -16,7 +16,9 @@
   --ink:#1c1b18; --ink-text:#ffffff;
   --g-online:#3b5bdb; --g-care:#0e9f6e; --g-field:#dd8418;
   --g-budget:#7c3aed; --g-budget-bg:#f5f3ff;
+  --g-score:#0284c7; --g-score-bg:#e0f2fe;
   --ok:#15803d; --ok-bg:#e7f5ec; --miss:#c2410c; --miss-bg:#fdeee6;
+  --warn:#b45309; --warn-bg:#fef3c7;
   --heat:#3b5bdb;
   --r:14px; --r-sm:10px;
   --shadow:0 1px 0 rgba(28,27,24,.04),0 1px 3px rgba(28,27,24,.06);
@@ -30,7 +32,9 @@ html[data-theme="dark"]{
   --ink:#ecebe7; --ink-text:#121214;
   --g-online:#7390ff; --g-care:#37c492; --g-field:#f2a640;
   --g-budget:#a78bfa; --g-budget-bg:#261b40;
+  --g-score:#38bdf8; --g-score-bg:#0c2d42;
   --ok:#4ade80; --ok-bg:#15291d; --miss:#fb923c; --miss-bg:#2e1c12;
+  --warn:#fbbf24; --warn-bg:#2d220a;
   --heat:#7390ff;
   --shadow:0 1px 0 rgba(0,0,0,.3);
   color-scheme:dark;
@@ -129,7 +133,7 @@ html[data-theme="dark"] .av{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 
 .mini-bar i{display:block;height:100%;background:var(--ok)}
 .team-tag{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:600;background:var(--surface-2);color:var(--muted);border:1px solid var(--line);margin-left:4px;vertical-align:middle;line-height:1.2}
 
-/* ---------- KPI ---------- */
+/* ---------- KPI & Score Strip ---------- */
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .kpi{padding:16px 18px;position:relative;cursor:default;transition:border-color .15s,transform .12s}
 .kpi.clickable{cursor:pointer}
@@ -142,6 +146,17 @@ html[data-theme="dark"] .av{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 
 .delta.up{color:var(--ok);background:var(--ok-bg)}
 .delta.down{color:var(--miss);background:var(--miss-bg)}
 .delta.flat{color:var(--muted);background:var(--surface-2)}
+.delta.warn{color:var(--warn);background:var(--warn-bg)}
+
+.score-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sc-box{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px}
+.sc-box.primary{background:var(--g-score-bg);border-color:color-mix(in oklab, var(--g-score) 35%, var(--line))}
+.sc-box .lbl{font-size:11.5px;color:var(--muted);font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sc-box .v{font-size:22px;font-weight:700;letter-spacing:-.03em;margin:4px 0 2px;line-height:1.15}
+.sc-box.primary .v{color:var(--g-score)}
+.sc-box .sub{font-size:11px;color:var(--muted)}
+.pace-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.pace-pill b{color:var(--text)}
 
 /* ---------- chart ---------- */
 .chart-box{position:relative;height:280px}
@@ -175,12 +190,10 @@ html[data-theme="dark"] .av{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 
 .hc{width:36px;min-width:36px;height:30px;border-radius:7px;font-size:12px;font-weight:600;text-align:center;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s var(--ease-out)}
 .hc:hover{transform:scale(1.08)}
 .hc.sel{box-shadow:0 0 0 2px var(--text)}
-/* check mode */
 .hc.chk-yes{background:var(--ok-bg);color:var(--ok)}
 .hc.chk-yes svg{width:15px;height:15px;stroke-width:2.8}
 .hc.chk-no{background:var(--miss-bg);color:var(--miss);opacity:.85;font-size:13px;font-weight:700}
 .hc.chk-zero{background:var(--surface-2);color:var(--faint);box-shadow:inset 0 0 0 1px var(--line)}
-/* count mode */
 .hc.none{background:repeating-linear-gradient(135deg,var(--surface-2) 0 4px,var(--line) 4px 5px);color:transparent}
 .hc.zero{background:var(--surface-2);color:var(--faint);box-shadow:inset 0 0 0 1px var(--line)}
 .heat td.sum{font-size:12px;color:var(--muted);padding-left:8px;white-space:nowrap;text-align:right}
@@ -202,8 +215,12 @@ html[data-theme="dark"] .av{background:hsl(var(--h) 30% 24%);color:hsl(var(--h) 
 .cat-pill.active i{background:#ffffff!important}
 .cat-pill-budget{border-color:color-mix(in oklab, var(--g-budget) 40%, var(--line))}
 .cat-pill-budget.active{background:var(--g-budget);border-color:var(--g-budget);color:#fff}
+.cat-pill-score{border-color:color-mix(in oklab, var(--g-score) 40%, var(--line))}
+.cat-pill-score.active{background:var(--g-score);border-color:var(--g-score);color:#fff}
 .single-metric-wrap select{height:32px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 8px;font-size:12.5px;color:var(--muted);max-width:190px}
 .single-metric-wrap select.active{color:var(--text);font-weight:600;border-color:var(--g-online)}
+
+.kpi-subbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 
 .tbl-wrap{overflow:auto;max-height:70vh;margin:0 -18px -18px;border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
 table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
@@ -223,6 +240,7 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 .data td.top{font-weight:700;color:var(--g-online)}
 .data td.tot{font-weight:700}
 .data td.bgt{font-weight:700;color:var(--g-budget)}
+.data td.scr{font-weight:700;color:var(--g-score)}
 .data tfoot td{position:sticky;bottom:0;background:var(--surface-2);font-weight:700;border-top:1px solid var(--line-2);border-bottom:0}
 .data tfoot td:first-child{background:var(--surface-2)}
 .data .gcol{border-left:1px solid var(--line)}
@@ -231,6 +249,14 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 .nmcell small{display:block;font-size:11px;color:var(--muted);font-weight:400}
 .gtag{display:inline-flex;align-items:center;gap:5px}
 .gtag i{width:7px;height:7px;border-radius:2px}
+
+.kpi-cell{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1.25}
+.kpi-cell .main{font-weight:600;font-size:12.5px}
+.kpi-cell .sub{font-size:10.5px;color:var(--muted)}
+.badge-pct{display:inline-block;padding:1px 6px;border-radius:5px;font-size:11px;font-weight:600}
+.badge-pct.ok{background:var(--ok-bg);color:var(--ok)}
+.badge-pct.warn{background:var(--warn-bg);color:var(--warn)}
+.badge-pct.miss{background:var(--miss-bg);color:var(--miss)}
 
 /* budget table specific styling */
 .budget-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px}
@@ -253,11 +279,12 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 .hero .who{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 260px}
 .hero h2{font-size:20px}
 .hero .code{font-size:12.5px;color:var(--muted)}
-.hero-stats{display:grid;grid-template-columns:repeat(5,auto);gap:4px 24px}
+.hero-stats{display:grid;grid-template-columns:repeat(6,auto);gap:4px 20px}
 .hs .k{font-size:12px;color:var(--muted)}
 .hs .v{font-size:17px;font-weight:700;letter-spacing:-.02em}
 .hs .v small{font-size:12px;color:var(--faint);font-weight:600}
 .hs .v.bgt{color:var(--g-budget)}
+.hs .v.scr{color:var(--g-score)}
 
 .hist{display:grid;gap:8px}
 .hist details{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);overflow:hidden}
@@ -302,7 +329,7 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
-  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kpis,.score-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero-stats{grid-template-columns:repeat(3,auto)}
 }
 @media (max-width:1024px){
@@ -310,9 +337,9 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 }
 @media (max-width:760px){
   .wrap{padding:0 14px}
-  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpis,.score-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .kpi{padding:13px 14px}
-  .kpi .v{font-size:20px}
+  .kpi .v,.sc-box .v{font-size:20px}
   .budget-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
   .card{padding:15px}
   .scroll-x{margin:0 -15px;padding:0 15px}
@@ -380,6 +407,8 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
     </div>
     <div class="seg seg-sm" id="modeSeg" aria-label="Kiểu thời gian">
       <button data-mode="day">Ngày</button>
+      <button data-mode="week">Tuần</button>
+      <button data-mode="month">Tháng</button>
       <button data-mode="range">Khoảng</button>
     </div>
     <div class="datebar">
@@ -392,6 +421,26 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
         </label>
         <button class="nav-btn" id="nextDay" aria-label="Ngày sau">›</button>
         <button class="chip-btn" id="btnToday">Hôm nay</button>
+      </div>
+      <div class="day-ctl" id="weekCtl" hidden>
+        <button class="nav-btn" id="prevWeek" aria-label="Tuần trước">‹</button>
+        <label class="date-pill" id="weekPill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          <span id="weekLabel">—</span>
+          <input type="date" id="weekInput" aria-label="Chọn ngày trong tuần">
+        </label>
+        <button class="nav-btn" id="nextWeek" aria-label="Tuần sau">›</button>
+        <button class="chip-btn" id="btnThisWeek">Tuần này</button>
+      </div>
+      <div class="day-ctl" id="monthCtl" hidden>
+        <button class="nav-btn" id="prevMonth" aria-label="Tháng trước">‹</button>
+        <label class="date-pill" id="monthPill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          <span id="monthLabel">—</span>
+          <input type="month" id="monthInput" aria-label="Chọn tháng">
+        </label>
+        <button class="nav-btn" id="nextMonth" aria-label="Tháng sau">›</button>
+        <button class="chip-btn" id="btnThisMonth">Tháng này</button>
       </div>
       <div class="range-ctl" id="rangeCtl" hidden>
         <select id="preset" aria-label="Khoảng thời gian">
@@ -438,6 +487,18 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
     <!-- 5 KPI cards including Ad Budget -->
     <div class="kpis" id="teamKpis"></div>
 
+    <!-- KPI Scoring Summary Strip -->
+    <section class="card">
+      <div class="card-h" style="margin-bottom:10px">
+        <div>
+          <h2>Điểm &amp; Hiệu suất KPI trung bình TVBH</h2>
+          <p id="scoreSummarySub">Điểm Online (Nhịp Online % × 60) + Điểm Offline (Nhịp Offline % × 40) · không bù chéo giữa các TVBH</p>
+        </div>
+        <div class="pace-pill" id="teamPacePill">Tiến độ kỳ: <b>100%</b></div>
+      </div>
+      <div class="score-strip" id="teamScoreStrip"></div>
+    </section>
+
     <div class="grid-2">
       <section class="card">
         <div class="card-h">
@@ -470,7 +531,7 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
       <div class="scroll-x"><table class="heat" id="heat"></table></div>
     </section>
 
-    <!-- Filterable Data Table including Dedicated Ad Budget Table -->
+    <!-- Filterable Data Table including KPI Scoring & Dedicated Ad Budget Table -->
     <section class="card" id="tableCard">
       <div class="card-h" style="margin-bottom:6px">
         <div>
@@ -486,6 +547,7 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
       <!-- Category Filter Pills -->
       <div class="tbl-filter-row">
         <div class="cat-tabs" id="catTabs">
+          <button data-cat="kpi" class="cat-pill cat-pill-score">🎯 Bảng điểm KPI</button>
           <button data-cat="all" class="cat-pill active">Tất cả hạng mục</button>
           <button data-cat="online" class="cat-pill"><i style="background:var(--g-online)"></i>Online (6)</button>
           <button data-cat="care" class="cat-pill"><i style="background:var(--g-care)"></i>Chăm sóc (5)</button>
@@ -521,6 +583,16 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
         </div>
       </div>
 
+      <!-- Sub-filter when KPI Score Table is active -->
+      <div class="kpi-subbar" id="kpiSubbar" hidden>
+        <div class="seg seg-sm" id="kpiSubSeg" aria-label="Nhóm chỉ tiêu KPI">
+          <button data-ksub="summary" class="active">Tổng hợp điểm</button>
+          <button data-ksub="online">6 chỉ tiêu Online (60đ)</button>
+          <button data-ksub="offline">6 chỉ tiêu Offline (40đ)</button>
+        </div>
+        <span class="muted" id="kpiSubNote" style="font-size:12px"></span>
+      </div>
+
       <!-- Container for dedicated budget highlight when budget filter is active -->
       <div id="budgetSummaryBox" hidden></div>
 
@@ -534,7 +606,21 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 
     <section class="card hero" id="hero"></section>
 
+    <div class="score-strip" id="personScoreStrip"></div>
+
     <div class="kpis" id="personKpis"></div>
+
+    <!-- Personal 12 KPI Breakdown Table -->
+    <section class="card">
+      <div class="card-h" style="margin-bottom:8px">
+        <div>
+          <h2>Bảng điểm 12 chỉ tiêu KPI cá nhân</h2>
+          <p id="personKpiSub">TH: đã thực hiện · CT: định mức kỳ · % NHỊP = TH / (CT × Tiến độ) · CÒN = làm tròn lên(CT − TH)</p>
+        </div>
+        <div class="pace-pill" id="personPacePill">Tiến độ kỳ: <b>100%</b></div>
+      </div>
+      <div class="tbl-wrap"><table class="data" id="personKpiTable"></table></div>
+    </section>
 
     <div class="grid-2">
       <section class="card">
@@ -571,8 +657,9 @@ table.data{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
 </main>
 
 <script>
-const SNAPSHOT = {"data":"\"Dấu thời gian\",\"TVBH (Mã | Họ tên)\",\"Ngày ghi nhận\",\"FB bài\",\"Story\",\"FB Reels\",\"TikTok video\",\"Zalo bài\",\"Zalo chăm KH\",\"Livestream\",\"Seeding ngày\",\"Tương tác đúng tệp\",\"Website/Form\",\"Đi thị trường\",\"Trường lái/ĐK/Gara/Phụ kiện\",\"Xin giới thiệu\",\"Cafe/đối tác\",\"DN/Sự kiện\",\"Chăm KH cũ TT\",\"Link/bằng chứng\",\"Ngân sách quảng cáo hiện tại trong tháng (VNĐ)\"\n\"10/31/2026 10:06:38\",\"PT30 | Nguyễn Nhật Quỳnh\",\"10/31/2026\",\"1\",\"1\",\"1\",\"1\",\"2\",\"5\",\"1\",\"5\",\"5\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"2\",\"\",\"\"\n\"11/3/2026 9:15:45\",\"PT28 | Lê Trọng Nghĩa\",\"11/3/2026\",\"3\",\"3\",\"3\",\"2\",\"3\",\"4\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 14:46:07\",\"PT30 | Nguyễn Nhật Quỳnh\",\"11/2/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"15\",\"0\",\"10\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"15\",\"https://www.facebook.com/share/p/1RrHW2B3r2/\",\"\"\n\"11/3/2026 14:46:54\",\"PT30 | Nguyễn Nhật Quỳnh\",\"11/1/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"15\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"10\",\"https://www.facebook.com/share/p/1ZGjk2GyYR/\",\"\"\n\"11/3/2026 15:41:29\",\"PT06 | Phạm Quốc Bảo\",\"2/18/1996\",\"2\",\"0\",\"0\",\"1\",\"1\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"0\",\"0\"\n\"11/3/2026 15:57:15\",\"PT04 | Phùng Bảo Trân\",\"1/11/2026\",\"\",\"\",\"\",\"\",\"\",\"7\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 16:00:50\",\"PT04 | Phùng Bảo Trân\",\"11/2/2026\",\"\",\"\",\"\",\"\",\"\",\"10\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 16:04:28\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/3/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"3\",\"0\",\"0\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 16:06:07\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/2/2026\",\"0\",\"1\",\"1\",\"1\",\"0\",\"3\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"\",\"\"\n\"11/3/2026 16:07:04\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/1/2026\",\"0\",\"0\",\"0\",\"1\",\"0\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"\",\"\"\n\"11/3/2026 16:23:58\",\"PT04 | Phùng Bảo Trân\",\"11/3/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 16:24:43\",\"PT26 | Lê Cao Thông\",\"9/21/2026\",\"\",\"\",\"\",\"\",\"\",\"15\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 16:25:47\",\"PT09 | Lê Lâm Xuân Vi\",\"11/3/2026\",\"2\",\"1\",\"2\",\"3\",\"1\",\"10\",\"0\",\"10\",\"10\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://business.facebook.com/latest/inbox/all?asset_id=868384119688144\u0026business_id=1584873616142710\u0026ir_qe_exposed=1\u0026nav_ref=manage_page_ap_plus_default\",\"\"\n\"11/3/2026 16:31:02\",\"PT10 | Lương Văn Phụng\",\"11/1/2026\",\"5\",\"5\",\"2\",\"1\",\"2\",\"10\",\"\",\"5\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 16:33:13\",\"PT13 | Trần Thế Tài\",\"11/3/2026\",\"2\",\"1\",\"1\",\"1\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"0\",\"0\"\n\"11/3/2026 16:35:27\",\"PT17 | Từ Quốc Khoa\",\"11/3/2026\",\"\",\"2\",\"\",\"1\",\"2\",\"5\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"2\",\"\",\"\"\n\"11/3/2026 16:38:47\",\"PT12 | Trần Phúc Hân\",\"11/3/2026\",\"1\",\"0\",\"1\",\"0\",\"1\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"https://www.facebook.com/share/p/1EKau7keDP/?mibextid=wwXIfr\",\"\"\n\"11/3/2026 16:39:53\",\"PT17 | Từ Quốc Khoa\",\"11/3/2026\",\"6\",\"6\",\"0\",\"1\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"https://www.facebook.com/share/p/18zNRSaa6V/?mibextid=wwXIfr\",\"\"\n\"11/3/2026 16:40:02\",\"PT12 | Trần Phúc Hân\",\"11/2/2026\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"\"\n\"11/3/2026 16:40:18\",\"PT14 | Nguyễn Thành Tuyên\",\"11/3/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"5\",\"0\",\"\",\"5\",\"0\",\"0\",\"0\",\"\",\"0\",\"0\",\"5\",\"Fb: https://www.facebook.com/share/p/1H8u6cMXMP/           tiktok:https://www.tiktok.com/@nt.neyut.03/video/7703767469160221953?_r=1\u0026_t=ZS-9B5q2yjfpmU\",\"\"\n\"11/3/2026 16:40:37\",\"PT11 | Phạm Ngọc Huy\",\"11/3/2026\",\"1\",\"1\",\"0\",\"0\",\"1\",\"9\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"12\",\"https://www.facebook.com/share/p/1Cd1QjqH5B/?mibextid=wwXIfr\",\"\"\n\"11/3/2026 16:41:05\",\"PT17 | Từ Quốc Khoa\",\"11/1/2026\",\"33\",\"\",\"0\",\"1\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"https://www.facebook.com/share/p/1CZ6dEpRw9/?mibextid=wwXIfr\",\"\"\n\"11/3/2026 16:43:30\",\"PT11 | Phạm Ngọc Huy\",\"11/1/2026\",\"1\",\"1\",\"0\",\"0\",\"1\",\"4\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/p/1LTULmukda/?mibextid=wwXIfr\",\"\"\n\"11/3/2026 16:44:44\",\"PT11 | Phạm Ngọc Huy\",\"11/2/2026\",\"0\",\"0\",\"0\",\"0\",\"0\",\"14\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"18\",\"\",\"\"\n\"11/3/2026 16:46:56\",\"PT31 | Lê Hoàng Hiệp\",\"11/3/2026\",\"\",\"\",\"\",\"\",\"2\",\"6\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/p/1YhbQu4Rfz/\",\"\"\n\"11/3/2026 16:48:52\",\"PT31 | Lê Hoàng Hiệp\",\"11/2/2026\",\"\",\"\",\"\",\"\",\"1\",\"2\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 16:50:21\",\"PT31 | Lê Hoàng Hiệp\",\"11/1/2026\",\"\",\"\",\"\",\"\",\"\",\"80\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 16:51:25\",\"PT13 | Trần Thế Tài\",\"11/2/2026\",\"1\",\"1\",\"1\",\"0\",\"1\",\"2\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"https://www.facebook.com/share/v/1Ccigemy5b/, https://www.facebook.com/share/r/182mCVg3UL/ \",\"0\"\n\"11/3/2026 16:54:59\",\"PT03 | Nguyễn Văn Phòng\",\"11/3/2026\",\"15\",\"15\",\"1\",\"1\",\"5\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/profile.php?id=61594759679499\",\"\"\n\"11/3/2026 16:58:00\",\"PT22 | Mai Thị Quỳnh Diễm\",\"11/3/2026\",\"1\",\"0\",\"1\",\"1\",\"2\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"4\",\"https://vt.tiktok.com/ZSpeKM5fN/ , https://www.facebook.com/share/r/19u26t4fCu/?mibextid=wwXIfr\",\"\"\n\"11/3/2026 17:04:45\",\"PT20 | Đỗ Nguyễn Phước Đức\",\"10/3/0026\",\"1\",\"1\",\"\",\"\",\"1\",\"3\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 17:09:24\",\"PT02 | Nguyễn Anh Quân\",\"11/3/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 17:09:35\",\"PT10 | Lương Văn Phụng\",\"11/2/2026\",\"3\",\"3\",\"1\",\"1\",\"2\",\"10\",\"\",\"6\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 17:10:28\",\"PT10 | Lương Văn Phụng\",\"11/3/2026\",\"3\",\"3\",\"1\",\"\",\"2\",\"10\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 17:29:43\",\"PT32 | Trần Ngọc Minh Vũ\",\"11/3/2026\",\"1\",\"\",\"1\",\"\",\"1\",\"19\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/19eh4shyyF/?mibextid=wwXIfr\",\"\"\n\"11/3/2026 18:06:15\",\"PT25 | Phan Ngọc Ánh\",\"11/3/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/3/2026 18:18:40\",\"PT24 | Nguyễn Thị Ngọc Trâm\",\"11/3/2026\",\"2\",\"2\",\"\",\"2\",\"0\",\"3\",\"\",\"58000\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/4/2026 1:14:51\",\"PT29 | Phạm Duy Phương\",\"11/3/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/4/2026 6:20:38\",\"PT21 | Phan Văn Quy\",\"11/3/2026\",\"2\",\"0\",\"0\",\"1\",\"2\",\"3\",\"0\",\"0\",\"\",\"\",\"0\",\"0\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/4/2026 15:57:52\",\"PT17 | Từ Quốc Khoa\",\"11/4/2026\",\"6\",\"6\",\"0\",\"1\",\"2\",\"3\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"https://www.facebook.com/share/1CgfY4rCD7/?mibextid=wwXIfr\",\"\"\n\"11/4/2026 16:20:34\",\"PT13 | Trần Thế Tài\",\"11/4/2026\",\"3\",\"2\",\"2\",\"1\",\"3\",\"2\",\"0\",\"0\",\"0\",\"0\",\"9\",\"0\",\"0\",\"0\",\"0\",\"2\",\"\",\"0\"\n\"11/4/2026 16:46:50\",\"PT11 | Phạm Ngọc Huy\",\"11/4/2026\",\"1\",\"1\",\"0\",\"0\",\"1\",\"6\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"11\",\"https://www.facebook.com/share/p/1C89NnYEAR/?mibextid=wwXIfr\",\"\"\n\"11/5/2026 16:29:05\",\"PT30 | Nguyễn Nhật Quỳnh\",\"11/4/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"15\",\"0\",\"9\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"10\",\"\",\"\"\n\"11/5/2026 16:32:10\",\"PT05 | Lê Minh Thư\",\"11/4/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"1\",\"0\",\"\",\"\",\"0\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 16:33:20\",\"PT05 | Lê Minh Thư\",\"11/5/2026\",\"1\",\"\",\"1\",\"1\",\"1\",\"2\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 16:46:54\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/4/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"5\",\"0\",\"0\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"5\",\"\",\"\"\n\"11/5/2026 16:47:42\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/5/2025\",\"1\",\"1\",\"\",\"1\",\"\",\"3\",\"1\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"6\",\"\",\"\"\n\"11/5/2026 16:49:01\",\"PT04 | Phùng Bảo Trân\",\"11/5/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 16:51:02\",\"PT02 | Nguyễn Anh Quân\",\"5/11/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 16:52:06\",\"PT06 | Phạm Quốc Bảo\",\"2/18/1996\",\"2\",\"0\",\"1\",\"1\",\"0\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"\",\"\"\n\"11/5/2026 16:52:48\",\"PT10 | Lương Văn Phụng\",\"11/5/2026\",\"7\",\"7\",\"1\",\"0\",\"2\",\"12\",\"\",\"3\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 16:54:59\",\"PT09 | Lê Lâm Xuân Vi\",\"11/5/2026\",\"3\",\"1\",\"1\",\"1\",\"1\",\"4\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://business.facebook.com/latest/home?business_id=1584873616142710\u0026asset_id=868384119688144\",\"0\"\n\"11/5/2026 16:56:34\",\"PT03 | Nguyễn Văn Phòng\",\"11/6/2026\",\"41\",\"41\",\"3\",\"1\",\"3\",\"4\",\"0\",\"0\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"7\",\"https://www.facebook.com/profile.php?id=61594759679499\",\"\"\n\"11/5/2026 16:57:43\",\"PT03 | Nguyễn Văn Phòng\",\"11/6/2026\",\"41\",\"41\",\"1\",\"1\",\"3\",\"3\",\"0\",\"0\",\"4\",\"0\",\"0\",\"0\",\"3\",\"0\",\"0\",\"7\",\"https://www.facebook.com/profile.php?id=61594759679499\",\"\"\n\"11/5/2026 17:11:39\",\"PT07 | Nguyễn Quốc Đại\",\"11/1/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 17:12:36\",\"PT07 | Nguyễn Quốc Đại\",\"11/2/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 17:14:51\",\"PT07 | Nguyễn Quốc Đại\",\"11/3/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 17:15:33\",\"PT07 | Nguyễn Quốc Đại\",\"11/4/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 17:16:28\",\"PT07 | Nguyễn Quốc Đại\",\"11/4/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 17:17:01\",\"PT07 | Nguyễn Quốc Đại\",\"11/5/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 17:51:52\",\"PT24 | Nguyễn Thị Ngọc Trâm\",\"11/5/2026\",\"1\",\"1\",\"\",\"1\",\"1\",\"10\",\"\",\"\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 17:59:49\",\"PT17 | Từ Quốc Khoa\",\"11/5/2026\",\"6\",\"6\",\"1\",\"2\",\"2\",\"5\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"5\",\"https://www.facebook.com/share/1EcTW5ZEcM/?mibextid=wwXIfr\",\"\"\n\"11/5/2026 18:10:55\",\"PT25 | Phan Ngọc Ánh\",\"11/4/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 18:12:17\",\"PT25 | Phan Ngọc Ánh\",\"11/5/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 18:14:43\",\"PT24 | Nguyễn Thị Ngọc Trâm\",\"11/4/2026\",\"1\",\"1\",\"\",\"2\",\"1\",\"4\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 18:16:47\",\"PT11 | Phạm Ngọc Huy\",\"11/5/2026\",\"1\",\"1\",\"1\",\"0\",\"1\",\"11\",\"0\",\"0\",\"0\",\"0\",\"\",\"\",\"\",\"\",\"0\",\"13\",\"https://www.facebook.com/share/r/1bzgYyGPS7/?mibextid=wwXIfr\",\"\"\n\"11/5/2026 18:23:59\",\"PT32 | Trần Ngọc Minh Vũ\",\"11/5/2026\",\"2\",\"2\",\"\",\"2\",\"\",\"16\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/p/1UWD62HtnJ/?mibextid=wwXIfr \",\"\"\n\"11/5/2026 18:26:27\",\"PT13 | Trần Thế Tài\",\"11/5/2026\",\"2\",\"2\",\"2\",\"1\",\"2\",\"2\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"\",\"\"\n\"11/5/2026 18:28:18\",\"PT28 | Lê Trọng Nghĩa\",\"11/5/2026\",\"4\",\"\",\"\",\"3\",\"4\",\"4\",\"\",\"\",\"3\",\"\",\"1\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 18:58:34\",\"PT17 | Từ Quốc Khoa\",\"11/5/2026\",\"6\",\"6\",\"1\",\"2\",\"2\",\"4\",\"1\",\"\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\",\"5\",\"https://www.facebook.com/share/1EcTW5ZEcM/?mibextid=wwXIfr\",\"\"\n\"11/5/2026 19:17:57\",\"PT14 | Nguyễn Thành Tuyên\",\"11/5/2026\",\"2\",\"0\",\"1\",\"1\",\"2\",\"3\",\"0\",\"\",\"3\",\"\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"Tiktok: https://vt.tiktok.com/ZSpY7rT2j/.    Fb: https://www.facebook.com/share/r/1KKU3qZbwS/?mibextid=wwXIfr.     Fb: https://www.facebook.com/share/p/19tzTmdFZQ/?mibextid=wwXIfr\",\"\"\n\"11/5/2026 19:18:23\",\"PT08 | Nguyễn Thanh Phụng\",\"11/1/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"10\",\"0\",\"2\",\"2\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"10\",\"www.tiktok.com/@phungvinfast | https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr\",\"\"\n\"11/5/2026 19:21:41\",\"PT08 | Nguyễn Thanh Phụng\",\"11/2/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"10\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"10\",\"www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr\",\"\"\n\"11/5/2026 19:31:24\",\"PT08 | Nguyễn Thanh Phụng\",\"11/3/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"5\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr\",\"\"\n\"11/5/2026 19:32:48\",\"PT08 | Nguyễn Thanh Phụng\",\"11/4/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"1\",\"\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr\",\"\"\n\"11/5/2026 20:03:43\",\"PT22 | Mai Thị Quỳnh Diễm\",\"11/4/2026\",\"2\",\"1\",\"0\",\"1\",\"2\",\"5\",\"2\",\"0\",\"\",\"0\",\"1\",\"0\",\"1\",\"0\",\"0\",\"5\",\"\",\"\"\n\"11/5/2026 20:04:40\",\"PT22 | Mai Thị Quỳnh Diễm\",\"11/5/2026\",\"2\",\"1\",\"1\",\"1\",\"2\",\"7\",\"2\",\"0\",\"0\",\"0\",\"1\",\"1\",\"1\",\"0\",\"0\",\"5\",\"\",\"\"\n\"11/5/2026 20:06:31\",\"PT20 | Đỗ Nguyễn Phước Đức\",\"11/4/0026\",\"\",\"1\",\"\",\"1\",\"\",\"3\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 20:07:15\",\"PT23 | Trương Viết Bình\",\"11/4/2026\",\"\",\"\",\"\",\"\",\"\",\"5\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 20:07:25\",\"PT20 | Đỗ Nguyễn Phước Đức\",\"10/5/0026\",\"2\",\"1\",\"\",\"1\",\"1\",\"2\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 20:08:02\",\"PT23 | Trương Viết Bình\",\"11/5/2026\",\"\",\"\",\"\",\"\",\"\",\"7\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"2\",\"\",\"\"\n\"11/5/2026 20:26:11\",\"PT29 | Phạm Duy Phương\",\"11/4/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/5/2026 20:42:07\",\"PT29 | Phạm Duy Phương\",\"11/5/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 9:02:40\",\"PT08 | Nguyễn Thanh Phụng\",\"11/5/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"10\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"8\",\"www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr\",\"\"\n\"11/6/2026 13:26:24\",\"PT12 | Trần Phúc Hân\",\"11/5/2026\",\"2\",\"0\",\"0\",\"1\",\"2\",\"5\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"7\",\"https://www.facebook.com/share/p/1CcANLAXPZ/,  https://www.facebook.com/share/r/19ff6N1xck/\",\"\"\n\"11/6/2026 16:18:57\",\"PT07 | Nguyễn Quốc Đại\",\"11/6/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 16:23:53\",\"PT12 | Trần Phúc Hân\",\"11/6/2026\",\"1\",\"1\",\"1\",\"0\",\"1\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"4\",\"https://www.facebook.com/share/p/1CSzskDaNq/\",\"\"\n\"11/6/2026 16:25:32\",\"PT14 | Nguyễn Thành Tuyên\",\"11/6/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"3\",\"0\",\"21\",\"0\",\"0\",\"0\",\"0\",\"\",\"0\",\"0\",\"2\",\"fb: https://www.facebook.com/share/p/1KGVYtE2Zg/     \",\"\"\n\"11/6/2026 16:32:27\",\"PT04 | Phùng Bảo Trân\",\"11/6/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 16:35:29\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/6/2026\",\"1\",\"1\",\"1\",\"2\",\"1\",\"2\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 16:53:08\",\"PT29 | Phạm Duy Phương\",\"11/6/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 16:53:26\",\"PT03 | Nguyễn Văn Phòng\",\"11/6/2026\",\"0\",\"1\",\"1\",\"1\",\"1\",\"3\",\"0\",\"0\",\"4\",\"0\",\"1\",\"0\",\"4\",\"1\",\"0\",\"4\",\"https://www.facebook.com/profile.php?id=61594759679499\",\"\"\n\"11/6/2026 16:55:10\",\"PT02 | Nguyễn Anh Quân\",\"6/11/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/profile.php?fb_profile_edit_entry_point=%7B%22click_point%22%3A%22edit_profile_button%22%2C%22feature%22%3A%22profile_header%22%7D\u0026id=100087532796361\u0026sk=about\",\"\"\n\"11/6/2026 16:57:51\",\"PT17 | Từ Quốc Khoa\",\"6/6/2026\",\"3\",\"3\",\"1\",\"1\",\"1\",\"4\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"4\",\"https://www.facebook.com/share/1DoKmBq5Vx/?mibextid=wwXIfr\",\"\"\n\"11/6/2026 16:58:29\",\"PT30 | Nguyễn Nhật Quỳnh\",\"11/6/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"15\",\"0\",\"9\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"10\",\"https://www.facebook.com/nnq0711/\",\"\"\n\"11/6/2026 17:15:00\",\"PT26 | Lê Cao Thông\",\"11/6/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 17:18:43\",\"PT10 | Lương Văn Phụng\",\"11/6/2026\",\"4\",\"4\",\"0\",\"0\",\"2\",\"4\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 17:53:26\",\"PT31 | Lê Hoàng Hiệp\",\"11/6/2026\",\"\",\"\",\"\",\"\",\"\",\"4\",\"\",\"\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"Vinfastngoctuongphanthiet.com.vn\",\"\"\n\"11/6/2026 18:08:15\",\"PT25 | Phan Ngọc Ánh\",\"11/6/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 18:09:51\",\"PT05 | Lê Minh Thư\",\"11/6/2026\",\"1\",\"1\",\"\",\"2\",\"1\",\"2\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\"\n\"11/6/2026 18:11:49\",\"PT32 | Trần Ngọc Minh Vũ\",\"11/6/2026\",\"2\",\"2\",\"\",\"1\",\"\",\"120\",\"\",\"100\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/p/19gLWoBRx4/?mibextid=wwXIfr\",\"\"\n\"11/6/2026 18:16:53\",\"PT28 | Lê Trọng Nghĩa\",\"11/6/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 18:27:47\",\"PT22 | Mai Thị Quỳnh Diễm\",\"11/6/2026\",\"1\",\"1\",\"0\",\"0\",\"1\",\"6\",\"1\",\"\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"6\",\"\",\"\"\n\"11/6/2026 18:29:15\",\"PT11 | Phạm Ngọc Huy\",\"11/6/2026\",\"2\",\"1\",\"0\",\"0\",\"1\",\"14\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"16\",\"https://www.facebook.com/share/p/1DphpYcju4/?mibextid=wwXIfr  /  https://www.facebook.com/share/p/1VmcYyTuj9/?mibextid=wwXIfr\",\"\"\n\"11/6/2026 20:09:59\",\"PT13 | Trần Thế Tài\",\"11/6/2026\",\"2\",\"2\",\"2\",\"\",\"1\",\"6\",\"1\",\"6\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"7\",\"\",\"\"\n\"11/6/2026 20:34:23\",\"PT24 | Nguyễn Thị Ngọc Trâm\",\"11/6/2026\",\"2\",\"2\",\"\",\"2\",\"1\",\"5\",\"\",\"100000\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/6/2026 20:43:44\",\"PT08 | Nguyễn Thanh Phụng\",\"11/6/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr\",\"\"\n\"11/7/2026 14:48:38\",\"PT30 | Nguyễn Nhật Quỳnh\",\"11/7/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"10\",\"0\",\"10\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/1EX6mENywK/?mibextid=wwXIfr\",\"\"\n\"11/7/2026 16:23:57\",\"PT26 | Lê Cao Thông\",\"11/7/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"10\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/r/1FQejGmN62/\",\"\"\n\"11/7/2026 16:25:24\",\"PT04 | Phùng Bảo Trân\",\"11/7/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/7/2026 16:26:32\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/7/2026\",\"1\",\"1\",\"1\",\"2\",\"1\",\"5\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"2\",\"\",\"\"\n\"11/7/2026 16:26:52\",\"PT07 | Nguyễn Quốc Đại\",\"11/7/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/7/2026 16:53:16\",\"PT05 | Lê Minh Thư\",\"11/7/2026\",\"2\",\"2\",\"\",\"1\",\"2\",\"2\",\"1\",\"0\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\"\n\"11/7/2026 17:00:09\",\"PT13 | Trần Thế Tài\",\"11/7/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"5\",\"1\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"7\",\"0\",\"0\"\n\"11/7/2026 17:01:07\",\"PT02 | Nguyễn Anh Quân\",\"11/7/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/7/2026 17:04:28\",\"PT17 | Từ Quốc Khoa\",\"11/7/2026\",\"4\",\"2\",\"1\",\"2\",\"2\",\"3\",\"1\",\"\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"https://www.facebook.com/share/19wwyJkjum/?mibextid=wwXIfr\",\"\"\n\"11/7/2026 17:08:07\",\"PT10 | Lương Văn Phụng\",\"11/7/2026\",\"5\",\"5\",\"1\",\"1\",\"2\",\"10\",\"\",\"3\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/7/2026 17:09:46\",\"PT03 | Nguyễn Văn Phòng\",\"11/7/2026\",\"5\",\"5\",\"3\",\"2\",\"2\",\"2\",\"0\",\"0\",\"8\",\"0\",\"0\",\"0\",\"3\",\"0\",\"0\",\"5\",\"https://www.facebook.com/profile.php?id=61594759679499\",\"\"\n\"11/7/2026 17:11:33\",\"PT14 | Nguyễn Thành Tuyên\",\"11/7/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"3\",\"1\",\"3\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"Fb: https://www.facebook.com/share/p/1e4dGTdRzd/?mibextid=wwXIfr\",\"\"\n\"11/7/2026 17:12:55\",\"PT09 | Lê Lâm Xuân Vi\",\"11/7/2026\",\"1\",\"2\",\"2\",\"2\",\"1\",\"4\",\"1\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/\",\"\"\n\"11/7/2026 17:14:08\",\"PT25 | Phan Ngọc Ánh\",\"11/7/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/7/2026 17:32:38\",\"PT18 | Hoàng Thị Thu Trang\",\"7/11/2026\",\"\",\"\",\"\",\"\",\"1\",\"\",\"1\",\"1\",\"1\",\"\",\"0\",\"0\",\"\",\"0\",\"0\",\"\",\"\",\"\"\n\"11/7/2026 17:35:09\",\"PT32 | Trần Ngọc Minh Vũ\",\"11/7/2026\",\"1\",\"1\",\"\",\"1\",\"\",\"15\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/p/1CAHkoYQyX/?mibextid=wwXIfr\",\"\"\n\"11/7/2026 17:55:45\",\"PT28 | Lê Trọng Nghĩa\",\"11/7/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"\",\"\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\"\n\"11/7/2026 18:25:55\",\"PT31 | Lê Hoàng Hiệp\",\"7/7/2026\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"0\",\"0\",\"0\",\"\",\"\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\"\n\"11/7/2026 19:54:50\",\"PT12 | Trần Phúc Hân\",\"11/7/2026\",\"1\",\"1\",\"0\",\"0\",\"1\",\"2\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"3\",\"https://www.facebook.com/share/p/1J1aeLHLXS/?mibextid=wwXIfr\",\"\"\n\"11/7/2026 21:41:14\",\"PT11 | Phạm Ngọc Huy\",\"11/7/2026\",\"2\",\"2\",\"1\",\"\",\"2\",\"10\",\"1\",\"3\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"8\",\"https://www.facebook.com/share/p/1CVKoTrwfx/?mibextid=wwXIfr  ///  https://www.facebook.com/share/p/18iTvnBhDQ/?mibextid=wwXIfr\",\"\"\n\"11/8/2026 16:38:45\",\"PT08 | Nguyễn Thanh Phụng\",\"11/7/2026\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"3\",\"\",\"\"\n\"11/8/2026 16:47:17\",\"PT17 | Từ Quốc Khoa\",\"11/8/2026\",\"2\",\"1\",\"1\",\"1\",\"1\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"3\",\"https://www.facebook.com/share/19w2JsHs1r/?mibextid=wwXIfr\",\"\"\n\"11/8/2026 18:12:52\",\"PT08 | Nguyễn Thanh Phụng\",\"11/8/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"5\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"12\",\"www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr\",\"\"\n\"11/8/2026 18:27:06\",\"PT12 | Trần Phúc Hân\",\"11/8/2026\",\"1\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"\"\n\"11/8/2026 18:46:05\",\"PT13 | Trần Thế Tài\",\"11/8/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"\",\"1\",\"1\",\"1\",\"0\",\"0\",\"\",\"0\",\"0\",\"0\",\"3\",\"0\",\"0\"\n\"11/8/2026 19:40:35\",\"PT18 | Hoàng Thị Thu Trang\",\"11/8/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"\",\"0\",\"\",\"\",\"\",\"0\",\"0\",\"\",\"0\",\"\",\"\",\"https://www.facebook.com/share/1E8T4MwM6H/?mibextid=wwXIfr\",\"\"\n\"11/9/2026 8:13:59\",\"PT11 | Phạm Ngọc Huy\",\"11/9/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"18\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/p/1CG9gnHuVs/?mibextid=wwXIfr\",\"\"\n\"11/9/2026 16:07:26\",\"PT26 | Lê Cao Thông\",\"11/9/2026\",\"1\",\"1\",\"1\",\"\",\"1\",\"8\",\"\",\"6\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/9/2026 16:23:18\",\"PT07 | Nguyễn Quốc Đại\",\"11/9/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/9/2026 16:25:11\",\"PT04 | Phùng Bảo Trân\",\"11/9/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/9/2026 16:36:41\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/9/2026\",\"1\",\"\",\"1\",\"1\",\"1\",\"4\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/9/2026 16:36:53\",\"PT09 | Lê Lâm Xuân Vi\",\"11/9/2026\",\"2\",\"1\",\"1\",\"0\",\"1\",\"5\",\"1\",\"10\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/\",\"\"\n\"11/9/2026 16:43:37\",\"PT10 | Lương Văn Phụng\",\"11/9/2026\",\"6\",\"6\",\"2\",\"1\",\"2\",\"10\",\"\",\"4\",\"\",\"\",\"2\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/9/2026 17:00:25\",\"PT02 | Nguyễn Anh Quân\",\"11/9/0026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/1Caq6vmVBY/?mibextid=wwXIfr\",\"\"\n\"11/9/2026 17:06:49\",\"PT06 | Phạm Quốc Bảo\",\"11/9/2026\",\"\",\"0\",\"0\",\"0\",\"0\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"\"\n\"11/9/2026 17:09:23\",\"PT12 | Trần Phúc Hân\",\"11/9/2026\",\"2\",\"0\",\"0\",\"0\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"https://www.facebook.com/share/p/1DW9r4RnsN/\",\"\"\n\"11/9/2026 17:12:59\",\"PT03 | Nguyễn Văn Phòng\",\"11/9/2026\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"7\",\"https://www.facebook.com/share/1GbpDL42DA/?mibextid=wwXIfr\",\"\"\n\"11/9/2026 17:23:37\",\"PT13 | Trần Thế Tài\",\"11/9/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"\",\"\"\n\"11/9/2026 17:42:49\",\"PT17 | Từ Quốc Khoa\",\"11/9/2026\",\"4\",\"4\",\"1\",\"2\",\"2\",\"3\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"https://www.facebook.com/share/1J9U1ZTucs/?mibextid=wwXIfr\",\"\"\n\"11/9/2026 17:49:36\",\"PT24 | Nguyễn Thị Ngọc Trâm\",\"11/9/2026\",\"2\",\"2\",\"\",\"2\",\"2\",\"8\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/9/2026 17:50:44\",\"PT14 | Nguyễn Thành Tuyên\",\"11/9/2026\",\"1\",\"0\",\"0\",\"1\",\"1\",\"3\",\"1\",\"5\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"Fb: https://www.facebook.com/share/p/1HVfyjckiP/?mibextid=wwXIfr.           Tiktok: https://vt.tiktok.com/ZSpDX3ndd/\",\"\"\n\"11/9/2026 17:56:21\",\"PT08 | Nguyễn Thanh Phụng\",\"11/9/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"10\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr \",\"\"\n\"11/9/2026 19:17:00\",\"PT32 | Trần Ngọc Minh Vũ\",\"11/9/2026\",\"3\",\"3\",\"\",\"1\",\"\",\"20\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/14wEenheCpX/?mibextid=wwXIfr\",\"\"\n\"11/9/2026 19:46:10\",\"PT20 | Đỗ Nguyễn Phước Đức\",\"11/9/0026\",\"\",\"1\",\"\",\"\",\"\",\"3\",\"1\",\"2\",\"\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/10/2026 18:19:22\",\"PT13 | Trần Thế Tài\",\"11/10/2026\",\"2\",\"1\",\"1\",\"1\",\"2\",\"3\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\"\n\"11/10/2026 18:24:00\",\"PT18 | Hoàng Thị Thu Trang\",\"11/10/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/1A3dFT1qFE/?mibextid=wwXIfr\",\"\"\n\"11/10/2026 18:25:57\",\"PT17 | Từ Quốc Khoa\",\"11/10/2026\",\"3\",\"3\",\"1\",\"2\",\"1\",\"2\",\"1\",\"0\",\"0\",\"0\",\"0\",\"\",\"\",\"0\",\"0\",\"2\",\"https://www.facebook.com/share/1KzpN3f9JZ/?mibextid=wwXIfr\",\"\"\n\"11/10/2026 18:26:05\",\"PT08 | Nguyễn Thanh Phụng\",\"11/10/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"5\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\" www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr \",\"\"\n\"11/10/2026 18:30:39\",\"PT14 | Nguyễn Thành Tuyên\",\"11/10/2026\",\"2\",\"0\",\"0\",\"0\",\"2\",\"4\",\"0\",\"3\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"Fb: https://www.facebook.com/share/p/1By1PivNgw/?mibextid=wwXIfr.     https://www.facebook.com/share/p/19xB79EYPo/?mibextid=wwXIfr\",\"\"\n\"11/10/2026 18:49:11\",\"PT31 | Lê Hoàng Hiệp\",\"11/10/2026\",\"\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/11/2026 16:50:21\",\"PT04 | Phùng Bảo Trân\",\"11/11/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/11/2026 16:53:16\",\"PT07 | Nguyễn Quốc Đại\",\"11/11/2026\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/11/2026 16:53:20\",\"PT03 | Nguyễn Văn Phòng\",\"11/11/2026\",\"13\",\"13\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"5\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"7\",\"https://www.facebook.com/profile.php?id=61594759679499\",\"\"\n\"11/11/2026 16:53:43\",\"PT10 | Lương Văn Phụng\",\"11/11/2026\",\"5\",\"5\",\"1\",\"1\",\"2\",\"10\",\"1\",\"3\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/11/2026 16:58:33\",\"PT26 | Lê Cao Thông\",\"11/11/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"7\",\"\",\"10\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/11/2026 17:00:13\",\"PT33 | Đào Dương Minh Anh\",\"11/11/2026\",\"\",\"\",\"\",\"\",\"\",\"5\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"2\",\"https://www.facebook.com/share/1DQb2r1gRG/?mibextid=wwXIfr\",\"\"\n\"11/11/2026 17:01:29\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/11/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"4\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"11/11/2026 17:43:08\",\"PT14 | Nguyễn Thành Tuyên\",\"11/11/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"2\",\"0\",\"0\",\"2\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"2\",\"Fb:https://www.facebook.com/share/p/14vvYStyYo1/?mibextid=wwXIfr\",\"\"\n\"11/11/2026 18:01:03\",\"PT17 | Từ Quốc Khoa\",\"11/11/2026\",\"2\",\"2\",\"\",\"\",\"1\",\"1\",\"\",\"\",\"\",\"\",\"1\",\"\",\"1\",\"\",\"\",\"1\",\"\",\"\"\n\"11/11/2026 20:46:08\",\"PT18 | Hoàng Thị Thu Trang\",\"10/11/2026\",\"2\",\"2\",\"2\",\"2\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"https://www.facebook.com/share/19Hvcyr4ak/?mibextid=wwXIfr\",\"\"\n\"11/11/2026 20:55:41\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/11/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"\",\"\",\"\",\"\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"https://docs.google.com/forms/d/e/1FAIpQLSfwqfBQsOziiwVLbFFOhWt_0TSJmN-xgXB5VwPlQqsdDfO1Uw/viewform?fbzx=-8544496292396346103\u0026zarsrc=31\",\"\"\n\"11/12/2026 16:32:30\",\"PT14 | Nguyễn Thành Tuyên\",\"11/12/2026\",\"2\",\"1\",\"0\",\"1\",\"2\",\"2\",\"1\",\"5\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"tiktok: https://www.tiktok.com/@nt.neyut.03/photo/7707211594249342215?_r=1\u0026_t=ZS-9BL7qIr876c       fb: https://www.facebook.com/share/p/1Cd2wUtpuL/ , https://www.facebook.com/share/p/1DH2n5wpEE/\",\"\"\n\"11/12/2026 16:56:39\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/12/2026\",\"1\",\"1\",\"1\",\"1\",\"0\",\"2\",\"0\",\"20\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"\"\n\"11/12/2026 16:56:41\",\"PT04 | Phùng Bảo Trân\",\"11/12/2026\",\"3\",\"0\",\"0\",\"0\",\"3\",\"8\",\"0\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"8\",\"\",\"\"\n\"11/12/2026 16:56:50\",\"PT06 | Phạm Quốc Bảo\",\"11/12/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"2\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"https://www.facebook.com/share/p/1CsqYw3cR9/\",\"0\"\n\"11/12/2026 16:59:44\",\"PT10 | Lương Văn Phụng\",\"11/12/2026\",\"6\",\"6\",\"0\",\"0\",\"2\",\"6\",\"1\",\"6\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"\",\"\"\n\"11/12/2026 17:01:26\",\"PT33 | Đào Dương Minh Anh\",\"11/12/2026\",\"1\",\"2\",\"1\",\"1\",\"1\",\"5\",\"2\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"2\",\"https://www.facebook.com/share/r/1HAFQ65wPq/?mibextid=wwXIfr\",\"\"\n\"11/12/2026 17:02:46\",\"PT02 | Nguyễn Anh Quân\",\"11/12/2026\",\"2\",\"0\",\"0\",\"0\",\"1\",\"2\",\"0\",\"0\",\"1\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"\",\"\"\n\"11/12/2026 17:02:59\",\"PT30 | Nguyễn Nhật Quỳnh\",\"11/12/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"10\",\"0\",\"9\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"20\",\"https://www.facebook.com/nnq0711/\",\"\"\n\"11/12/2026 17:03:08\",\"PT17 | Từ Quốc Khoa\",\"11/12/2026\",\"1\",\"1\",\"0\",\"1\",\"1\",\"3\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"https://www.facebook.com/share/1Gjfixjj9c/?mibextid=wwXIfr\",\"\"\n\"11/12/2026 17:03:34\",\"PT18 | Hoàng Thị Thu Trang\",\"11/12/2026\",\"2\",\"2\",\"2\",\"1\",\"1\",\"3\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"https://www.facebook.com/share/1PKi3RPHmY/?mibextid=wwXIfr\",\"\"\n\"11/12/2026 17:03:51\",\"PT09 | Lê Lâm Xuân Vi\",\"12/11/2026\",\"3\",\"2\",\"2\",\"1\",\"0\",\"4\",\"0\",\"10\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/1Fayz8iDTQ/?mibextid=wwXIfr\",\"\"\n\"11/12/2026 17:06:54\",\"PT08 | Nguyễn Thanh Phụng\",\"11/11/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"5\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"1\",\"3\",\" www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr \",\"\"\n\"11/12/2026 17:08:36\",\"PT08 | Nguyễn Thanh Phụng\",\"11/12/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\" www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr \",\"\"\n\"11/12/2026 17:10:33\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/12/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"2\",\"1\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BLAcTh2w2m\",\"\"\n\"11/12/2026 17:17:38\",\"PT07 | Nguyễn Quốc Đại\",\"11/12/2026\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"\",\"\"\n\"11/12/2026 18:37:56\",\"PT26 | Lê Cao Thông\",\"11/12/2026\",\"1\",\"1\",\"1\",\"0\",\"1\",\"8\",\"0\",\"5\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"\",\"\"\n\"11/12/2026 18:57:46\",\"PT03 | Nguyễn Văn Phòng\",\"11/12/2026\",\"6\",\"6\",\"0\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"3\",\"0\",\"0\",\"6\",\"https://www.facebook.com/share/1KLQBtU4Qq/\",\"\"\n\"11/13/2026 16:51:41\",\"PT07 | Nguyễn Quốc Đại\",\"11/13/2026\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"\",\"\"\n\"11/13/2026 16:52:35\",\"PT04 | Phùng Bảo Trân\",\"11/13/1996\",\"2\",\"0\",\"1\",\"0\",\"2\",\"7\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"2\",\"\",\"\"\n\"11/13/2026 16:57:44\",\"PT26 | Lê Cao Thông\",\"11/13/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"7\",\"0\",\"8\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"\"\n\"11/13/2026 16:58:58\",\"PT33 | Đào Dương Minh Anh\",\"11/13/2026\",\"1\",\"1\",\"1\",\"1\",\"0\",\"3\",\"0\",\"10\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"3\",\"https://www.facebook.com/share/r/1CUctxYcF7/?mibextid=wwXIfr\",\"\"\n\"11/13/2026 17:01:17\",\"PT03 | Nguyễn Văn Phòng\",\"11/13/2026\",\"6\",\"6\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"4\",\"0\",\"0\",\"0\",\"2\",\"0\",\"0\",\"4\",\"https://www.facebook.com/share/1JdZEpsQJP/\",\"\"\n\"11/13/2026 17:37:15\",\"PT09 | Lê Lâm Xuân Vi\",\"11/13/2026\",\"2\",\"1\",\"1\",\"0\",\"0\",\"2\",\"0\",\"10\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/1MwZyiRHrv/?mibextid=wwXIfr\",\"\"\n\"11/13/2026 18:18:23\",\"PT10 | Lương Văn Phụng\",\"11/13/2026\",\"5\",\"5\",\"1\",\"0\",\"3\",\"12\",\"0\",\"4\",\"0\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/p/1CdZAjd4AH/?mibextid=wwXIfr\",\"\"\n\"11/13/2026 18:37:12\",\"PT17 | Từ Quốc Khoa\",\"11/13/2026\",\"6\",\"6\",\"1\",\"1\",\"1\",\"4\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/1FgSTdtqYU/?mibextid=wwXIfr\",\"\"\n\"11/13/2026 18:37:19\",\"PT08 | Nguyễn Thanh Phụng\",\"11/13/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"0\",\"0\",\"5\",\"www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr \",\"\"\n\"11/13/2026 18:40:11\",\"PT18 | Hoàng Thị Thu Trang\",\"11/13/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"0\",\"2\",\"1\",\"0\",\"0\",\"0\",\"2\",\"0\",\"0\",\"2\",\"https://www.facebook.com/share/1EuChtv5kM/?mibextid=wwXIfr\",\"\"\n\"11/13/2026 18:52:06\",\"PT31 | Lê Hoàng Hiệp\",\"11/13/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"10\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"\",\"\"\n\"11/13/2026 19:46:51\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/13/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BN3Xz4bYkm\",\"\"\n\"11/13/2026 21:51:20\",\"PT12 | Trần Phúc Hân\",\"11/10/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\",\"0\",\"0\",\"2\",\"\",\"\"\n\"11/13/2026 21:52:26\",\"PT12 | Trần Phúc Hân\",\"11/11/2026\",\"1\",\"0\",\"0\",\"0\",\"0\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"4\",\"\",\"\"\n\"11/13/2026 21:53:14\",\"PT12 | Trần Phúc Hân\",\"11/12/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"\",\"\"\n\"11/13/2026 21:54:04\",\"PT12 | Trần Phúc Hân\",\"11/13/2026\",\"3\",\"1\",\"1\",\"1\",\"3\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"\"\n\"11/14/2026 16:39:17\",\"PT03 | Nguyễn Văn Phòng\",\"11/14/2026\",\"10\",\"10\",\"0\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"0\",\"1\",\"6\",\"https://www.facebook.com/profile.php?id=61594759679499\",\"\"\n\"11/14/2026 16:50:57\",\"PT04 | Phùng Bảo Trân\",\"11/14/2026\",\"1\",\"0\",\"0\",\"2\",\"1\",\"4\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"\",\"\"\n\"11/14/2026 17:01:05\",\"PT33 | Đào Dương Minh Anh\",\"11/14/2026\",\"1\",\"1\",\"1\",\"2\",\"0\",\"5\",\"1\",\"6\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"https://www.facebook.com/share/1CExFXAmk5/?mibextid=wwXIfr\",\"\"\n\"11/14/2026 17:01:20\",\"PT07 | Nguyễn Quốc Đại\",\"11/14/2026\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"\",\"\"\n\"11/14/2026 17:02:58\",\"PT02 | Nguyễn Anh Quân\",\"11/14/2026\",\"1\",\"0\",\"0\",\"1\",\"1\",\"2\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"\",\"\"\n\"11/14/2026 17:08:46\",\"PT10 | Lương Văn Phụng\",\"11/14/2026\",\"8\",\"8\",\"0\",\"0\",\"3\",\"7\",\"0\",\"8\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/1516vsZdce2/?mibextid=wwXIfr\",\"\"\n\"11/14/2026 17:37:15\",\"PT26 | Lê Cao Thông\",\"11/14/2026\",\"1\",\"1\",\"1\",\"0\",\"1\",\"6\",\"0\",\"7\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"https://www.facebook.com/share/p/1d3LSNJwxh/\",\"0\"\n\"11/14/2026 17:50:50\",\"PT28 | Lê Trọng Nghĩa\",\"5/25/2004\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"0\",\"0\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"\",\"500000\"\n\"11/14/2026 18:05:06\",\"PT09 | Lê Lâm Xuân Vi\",\"11/14/2026\",\"1\",\"1\",\"1\",\"0\",\"0\",\"2\",\"0\",\"3\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/1DyrdcM21v/?mibextid=wwXIfr\",\"1347502\"\n\"11/14/2026 18:10:36\",\"PT32 | Trần Ngọc Minh Vũ\",\"11/14/2026\",\"1\",\"1\",\"0\",\"1\",\"1\",\"25\",\"0\",\"9\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"6\",\"\",\"1170000\"\n\"11/14/2026 19:24:11\",\"PT13 | Trần Thế Tài\",\"11/14/2026\",\"1\",\"1\",\"0\",\"0\",\"1\",\"4\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"6\",\"\",\"1400000\"\n\"11/14/2026 19:25:47\",\"PT17 | Từ Quốc Khoa\",\"11/14/2026\",\"2\",\"1\",\"1\",\"1\",\"1\",\"5\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/1FXNZHnkZz/?mibextid=wwXIfr\",\"800000\"\n\"11/14/2026 19:26:09\",\"PT13 | Trần Thế Tài\",\"11/13/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"1400000\"\n\"11/14/2026 19:26:57\",\"PT08 | Nguyễn Thanh Phụng\",\"11/14/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"4\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\",\"1\",\"1\",\"4\",\"www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr \",\"2156000\"\n\"11/14/2026 19:27:03\",\"PT13 | Trần Thế Tài\",\"11/12/2026\",\"3\",\"2\",\"1\",\"1\",\"2\",\"4\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"\",\"1400000\"\n\"11/14/2026 19:30:25\",\"PT13 | Trần Thế Tài\",\"11/10/2026\",\"2\",\"1\",\"1\",\"0\",\"2\",\"4\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"\",\"1400000\"\n\"11/14/2026 19:33:16\",\"PT13 | Trần Thế Tài\",\"11/11/2026\",\"1\",\"1\",\"1\",\"0\",\"1\",\"3\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"\",\"1400000\"\n\"11/14/2026 19:43:09\",\"PT18 | Hoàng Thị Thu Trang\",\"11/14/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"0\",\"1\",\"2\",\"0\",\"1\",\"0\",\"3\",\"0\",\"1\",\"2\",\"https://www.facebook.com/share/19fmWQpxVB/?mibextid=wwXIfr\",\"335272\"\n\"11/14/2026 19:44:14\",\"PT12 | Trần Phúc Hân\",\"11/14/2026\",\"1\",\"1\",\"1\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\",\"0\",\"0\",\"0\",\"\",\"119000\"\n\"11/14/2026 19:48:42\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/14/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"1\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BOl1yB1iZ3\",\"0\"\n\"11/14/2026 20:15:01\",\"PT24 | Nguyễn Thị Ngọc Trâm\",\"11/12/2026\",\"3\",\"3\",\"0\",\"2\",\"1\",\"5\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"3\",\"\",\"1100000\"\n\"11/14/2026 20:16:28\",\"PT24 | Nguyễn Thị Ngọc Trâm\",\"11/14/1026\",\"3\",\"3\",\"0\",\"1\",\"1\",\"5\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"1\",\"0\",\"0\",\"1\",\"\",\"1100000\"\n\"11/15/2026 8:41:49\",\"PT21 | Phan Văn Quy\",\"11/12/2026\",\"3\",\"0\",\"0\",\"0\",\"3\",\"10\",\"0\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"12\",\"\",\"700000\"\n\"11/15/2026 8:42:58\",\"PT21 | Phan Văn Quy\",\"11/15/2026\",\"1\",\"0\",\"0\",\"1\",\"1\",\"3\",\"0\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"\",\"888000\"\n\"11/15/2026 8:45:46\",\"PT22 | Mai Thị Quỳnh Diễm\",\"11/14/2026\",\"1\",\"1\",\"1\",\"0\",\"2\",\"10\",\"1\",\"4\",\"4\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"15\",\"\",\"650000\"\n\"11/15/2026 8:46:44\",\"PT06 | Phạm Quốc Bảo\",\"11/15/2026\",\"1\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"1282000\"\n\"11/15/2026 8:49:50\",\"PT20 | Đỗ Nguyễn Phước Đức\",\"11/14/2026\",\"0\",\"0\",\"0\",\"0\",\"0\",\"3\",\"0\",\"3\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"\",\"1818181\"\n\"11/15/2026 8:53:13\",\"PT33 | Đào Dương Minh Anh\",\"11/15/2026\",\"2\",\"2\",\"1\",\"1\",\"0\",\"3\",\"0\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"https://vt.tiktok.com/ZSpVKmaX8/\",\"915000\"\n\"11/15/2026 8:56:16\",\"PT29 | Phạm Duy Phương\",\"11/15/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"1\",\"0\",\"0\",\"10\",\"0\",\"0\",\"0\",\"2\",\"0\",\"0\",\"3\",\"\",\"3962515\"\n\"11/15/2026 8:57:54\",\"PT25 | Phan Ngọc Ánh\",\"11/15/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"5\",\"1\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"1\",\"1\",\"5\",\"0\",\"1500000\"\n\"11/15/2026 8:58:22\",\"PT30 | Nguyễn Nhật Quỳnh\",\"11/14/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"20\",\"0\",\"30\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"1\",\"20\",\"https://www.facebook.com/share/1CdrGhtxA1/?mibextid=wwXIfr\",\"1506940\"\n\"11/15/2026 9:08:39\",\"PT10 | Lương Văn Phụng\",\"11/15/2026\",\"4\",\"4\",\"0\",\"0\",\"1\",\"6\",\"0\",\"4\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/1Q7R42feXo/?mibextid=wwXIfr\",\"950000\"\n\"11/15/2026 9:15:28\",\"PT04 | Phùng Bảo Trân\",\"11/15/2026\",\"0\",\"0\",\"0\",\"1\",\"1\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"870000\"\n\"11/15/2026 9:16:25\",\"PT14 | Nguyễn Thành Tuyên\",\"11/14/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"2\",\"0\",\"1\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"890000\"\n\"11/15/2026 9:16:43\",\"PT24 | Nguyễn Thị Ngọc Trâm\",\"11/15/2026\",\"1\",\"1\",\"0\",\"1\",\"1\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"\",\"1218000\"\n\"11/15/2026 9:29:15\",\"PT27 | Nguyễn Ngọc Ngân\",\"11/15/2006\",\"1\",\"1\",\"1\",\"1\",\"0\",\"3\",\"1\",\"10\",\"1\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"550000\"\n\"11/15/2026 9:41:56\",\"PT03 | Nguyễn Văn Phòng\",\"11/15/2026\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"562000\"\n\"11/15/2026 9:42:23\",\"PT02 | Nguyễn Anh Quân\",\"11/15/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"1000000\"\n\"11/15/2026 9:45:22\",\"PT07 | Nguyễn Quốc Đại\",\"11/15/2026\",\"1\",\"0\",\"0\",\"0\",\"1\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"1\",\"\",\"0\"\n\"11/15/2026 11:29:59\",\"PT26 | Lê Cao Thông\",\"11/14/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"7\",\"0\",\"8\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"5\",\"\",\"300000\"\n\"11/15/2026 11:33:11\",\"PT11 | Phạm Ngọc Huy\",\"11/14/2026\",\"2\",\"1\",\"1\",\"1\",\"1\",\"15\",\"1\",\"5\",\"0\",\"0\",\"1\",\"1\",\"0\",\"0\",\"0\",\"20\",\"\",\"1298010\"\n\"11/15/2026 11:36:00\",\"PT11 | Phạm Ngọc Huy\",\"11/13/2026\",\"2\",\"2\",\"1\",\"0\",\"2\",\"12\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"18\",\"\",\"1128120\"\n\"11/15/2026 11:38:19\",\"PT11 | Phạm Ngọc Huy\",\"11/12/2026\",\"1\",\"2\",\"2\",\"1\",\"2\",\"14\",\"1\",\"2\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"15\",\"\",\"939080\"\n\"11/15/2026 11:40:50\",\"PT11 | Phạm Ngọc Huy\",\"11/11/2026\",\"1\",\"1\",\"1\",\"1\",\"2\",\"1\",\"1\",\"5\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"11\",\"\",\"769530\"\n\"11/15/2026 11:41:53\",\"PT11 | Phạm Ngọc Huy\",\"11/10/2026\",\"2\",\"2\",\"2\",\"2\",\"3\",\"9\",\"0\",\"12\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"571630\"\n\"11/15/2026 12:17:53\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/2/2026\",\"1\",\"2\",\"1\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"0\"\n\"11/15/2026 12:20:01\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/3/2026\",\"1\",\"1\",\"1\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"\",\"0\"\n\"11/15/2026 12:23:22\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/4/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BPvhWUKgj6\",\"0\"\n\"11/15/2026 12:25:07\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/5/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BPvhWUKgj6\",\"0\"\n\"11/15/2026 12:27:25\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/6/2026\",\"2\",\"1\",\"2\",\"2\",\"2\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BPvhWUKgj6\",\"0\"\n\"11/15/2026 12:28:49\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/7/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BPvhWUKgj6\",\"0\"\n\"11/15/2026 12:30:50\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/8/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BPvhWUKgj6\",\"0\"\n\"11/15/2026 12:32:30\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/9/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"2\",\"0\",\"0\",\"0\",\"9\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BPvhWUKgj6\",\"0\"\n\"11/15/2026 12:34:18\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/10/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BPvhWUKgj6\",\"0\"\n\"11/15/2026 16:47:11\",\"PT17 | Từ Quốc Khoa\",\"11/15/2026\",\"1\",\"1\",\"0\",\"1\",\"0\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"1\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/1MPMT4uy3R/?mibextid=wwXIfr\",\"799000\"\n\"11/15/2026 17:46:09\",\"PT13 | Trần Thế Tài\",\"11/15/2026\",\"2\",\"1\",\"1\",\"0\",\"2\",\"4\",\"0\",\"1\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"6\",\"0\",\"1400000\"\n\"11/15/2026 17:46:50\",\"PT13 | Trần Thế Tài\",\"11/1/2026\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\"\n\"11/15/2026 19:00:46\",\"PT11 | Phạm Ngọc Huy\",\"11/15/2026\",\"2\",\"2\",\"1\",\"1\",\"2\",\"8\",\"0\",\"5\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"9\",\"https://m.facebook.com/story.php?story_fbid=pfbid0dEkFdAR52E3hae9fJnxmDzXntV9qu9C6zTwyEYEnP6nqRXsR6HxgtfcWSvuBe2Xpl\u0026id=100005540324781\u0026mibextid=wwXIfr\",\"1517500\"\n\"11/15/2026 19:34:50\",\"PT11 | Phạm Ngọc Huy\",\"11/8/2026\",\"2\",\"2\",\"1\",\"1\",\"3\",\"7\",\"0\",\"7\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"9\",\"\",\"410510\"\n\"11/15/2026 19:43:31\",\"PT35 | Nguyễn Hoàng Kim Ngân\",\"11/15/2026\",\"2\",\"2\",\"2\",\"2\",\"2\",\"2\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.tiktok.com/@only1ngan?_r=1\u0026_t=ZS-9BQS31npjkM\",\"0\"\n\"11/15/2026 19:52:00\",\"PT08 | Nguyễn Thanh Phụng\",\"11/15/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"5\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"2\",\"1\",\"13\",\" www.tiktok.com/@phungvinfast |  https://www.facebook.com/share/1DtdRrK3Sz/?mibextid=wwXIfr \",\"2469000\"\n\"11/15/2026 19:56:09\",\"PT18 | Hoàng Thị Thu Trang\",\"11/15/2026\",\"1\",\"1\",\"1\",\"1\",\"1\",\"3\",\"0\",\"2\",\"2\",\"0\",\"0\",\"0\",\"3\",\"0\",\"0\",\"3\",\"https://www.facebook.com/share/18kETkhH2c/?mibextid=wwXIfr\",\"355725\"\n\"11/15/2026 20:10:40\",\"PT17 | Từ Quốc Khoa\",\"11/2/2026\",\"3\",\"2\",\"0\",\"0\",\"3\",\"3\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"0\",\"https://www.facebook.com/share/18nGemaP5f/?mibextid=wwXIfr\",\"0\"","key":"\"PHÒNG KINH DOANH 2\",\"PHÒNG KINH DOANH 1\",\"PHÒNG KINH DOANH 3\"\n\"PT13 | Trần Thế Tài\",\"PT07 | Nguyễn Quốc Đại\",\"PT21 | Phan Văn Quy\"\n\"PT17 | Từ Quốc Khoa\",\"PT10 | Lương Văn Phụng\",\"PT22 | Mai Thị Quỳnh Diễm\"\n\"PT12 | Trần Phúc Hân\",\"PT27 | Nguyễn Ngọc Ngân\",\"PT24 | Nguyễn Thị Ngọc Trâm\"\n\"PT14 | Nguyễn Thành Tuyên\",\"PT30 | Nguyễn Nhật Quỳnh\",\"PT25 | Phan Ngọc Ánh\"\n\"PT11 | Phạm Ngọc Huy\",\"PT04 | Phùng Bảo Trân\",\"PT28 | Lê Trọng Nghĩa\"\n\"PT08 | Nguyễn Thanh Phụng\",\"PT02 | Nguyễn Anh Quân\",\"PT29 | Phạm Duy Phương\"\n\"PT35 | Nguyễn Hoàng Kim Ngân\",\"PT03 | Nguyễn Văn Phòng\",\"PT32 | Trần Ngọc Minh Vũ\"\n\"PT18 | Hoàng Thị Thu Trang\",\"PT09 | Lê Lâm Xuân Vi\",\"PT05 | Lê Minh Thư\"\n\"PT31 | Lê Hoàng Hiệp\",\"PT26 | Lê Cao Thông\",\"PT23 | Trương Viết Bình\"\n\"\",\"PT06 | Phạm Quốc Bảo\",\"PT20 | Đỗ Nguyễn Phước Đức\"\n\"\",\"PT33 | Đào Dương Minh Anh\",\"\"","at":"10:31 16/11/2026"};
+const SNAPSHOT = {"data":"\"Dấu thời gian\",\"TVBH (Mã | Họ tên)\",\"Ngày ghi nhận\",\"FB bài\",\"Story\",\"FB Reels\",\"TikTok video\",\"Zalo bài\",\"Zalo chăm KH\",\"Livestream\",\"Seeding ngày\",\"Tương tác đúng tệp\",\"Website/Form\",\"Đi thị trường\",\"Trường lái/ĐK/Gara/Phụ kiện\",\"Xin giới thiệu\",\"Cafe/đối tác\",\"DN/Sự kiện\",\"Chăm KH cũ TT\",\"Link/bằng chứng\",\"Ngân sách quảng cáo hiện tại trong tháng (VNĐ)\"\n\"10/31/2026 10:06:38\",\"PT30 | Nguyễn Nhật Quỳnh\",\"10/31/2026\",\"1\",\"1\",\"1\",\"1\",\"2\",\"5\",\"1\",\"5\",\"5\",\"1\",\"0\",\"0\",\"1\",\"0\",\"0\",\"2\",\"\",\"\"\n\"11/3/2026 9:15:45\",\"PT28 | Lê Trọng Nghĩa\",\"11/3/2026\",\"3\",\"3\",\"3\",\"2\",\"3\",\"4\",\"\",\"1\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"","key":"\"PHÒNG KINH DOANH 2\",\"PHÒNG KINH DOANH 1\",\"PHÒNG KINH DOANH 3\"\n\"PT13 | Trần Thế Tài\",\"PT07 | Nguyễn Quốc Đại\",\"PT21 | Phan Văn Quy\"\n\"PT17 | Từ Quốc Khoa\",\"PT10 | Lương Văn Phụng\",\"PT22 | Mai Thị Quỳnh Diễm\"","at":"10:31 16/11/2026"};
 const SHEET_ID = '1MKogwivNMhcznr01LBG71b4Es5keuPvO87EUCl9vKx8';
+const KPI_SHEET_ID = '11RSVWq7FDbPxWSCpwOhWZY9teNdcF3VhxTKuxv9jHG0';
 
 const GROUPS = {
   online:{label:'Nội dung online',      short:'Online'},
@@ -600,6 +687,24 @@ const METRICS = [
   {h:'Cafe/đối tác',c:16,s:'Cafe/đối tác',g:'field'},
   {h:'DN/Sự kiện',c:17,s:'DN/Sự kiện',g:'field'}
 ];
+
+// 12 chỉ tiêu tính điểm (6 Online = 60 điểm, 6 Offline = 40 điểm)
+// cols: index trong METRICS; weekCt: định mức 1 tuần chuẩn (từ KPI_TUAN); weight: điểm tối đa
+const KPI_SPECS = [
+  {id:'fb',       name:'Facebook cá nhân',     group:'online',  cols:[0,1,2], weekCt:17, weight:20},
+  {id:'tiktok',   name:'TikTok + Video',       group:'online',  cols:[3],     weekCt:3,  weight:15},
+  {id:'zalo',     name:'Zalo cá nhân',         group:'online',  cols:[4,6],   weekCt:55, weight:10},
+  {id:'live',     name:'Livestream + Hội nhóm',group:'online',  cols:[5,7],   weekCt:6,  weight:10},
+  {id:'target',   name:'Tương tác đúng tệp',   group:'online',  cols:[8],     weekCt:50, weight:3},
+  {id:'web',      name:'Website / Form',       group:'online',  cols:[9],     weekCt:1,  weight:2},
+  {id:'market',   name:'Đi thị trường',        group:'offline', cols:[11],    weekCt:3,  weight:15},
+  {id:'garage',   name:'Trường lái / Gara',    group:'offline', cols:[12],    weekCt:2,  weight:10},
+  {id:'referral', name:'Khách giới thiệu',     group:'offline', cols:[13],    weekCt:5,  weight:5},
+  {id:'cafe',     name:'Cafe / Đối tác',       group:'offline', cols:[14],    weekCt:2,  weight:5},
+  {id:'event',    name:'DN / Sự kiện',         group:'offline', cols:[15],    weekCt:2,  weight:3},
+  {id:'oldcare',  name:'Chăm KH cũ',           group:'offline', cols:[10],    weekCt:5,  weight:2}
+];
+
 const DOW = ['CN','T2','T3','T4','T5','T6','T7'];
 const DOW_FULL = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 
@@ -640,6 +745,23 @@ const norm = s => String(s ?? '').normalize('NFC').trim().toLowerCase();
 const hueOf = s => { let h = 0; for (const ch of s) h = (h*31 + ch.charCodeAt(0)) % 360; return h; };
 const isMobile = () => matchMedia('(max-width:760px)').matches;
 
+function mondayOf(s){
+  const d = fromIso(s);
+  const diff = (d.getDay() + 6) % 7; // T2=0 .. CN=6
+  d.setDate(d.getDate() - diff);
+  return iso(d);
+}
+function monthStartOf(ym){ return `${ym}-01`; }
+function monthEndOf(ym){
+  const [y,m] = ym.split('-').map(Number);
+  return iso(new Date(y, m, 0));
+}
+function shiftMonth(ym, delta){
+  const [y,m] = ym.split('-').map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+}
+
 function initials(name){
   const w = name.trim().split(/\s+/);
   if (w.length === 1) return w[0].slice(0,2).toUpperCase();
@@ -659,32 +781,34 @@ function relDay(s){
 const saved = JSON.parse(localStorage.getItem('pkd-dash') || '{}');
 const S = {
   tab: saved.tab || 'team',
-  scope: saved.scope || 'all',         // 'all' | 'pkd1' | 'pkd2' | 'pkd3'
-  mode: saved.mode || 'day',
+  scope: saved.scope || 'all',
+  mode: saved.mode || 'day',           // 'day' | 'week' | 'month' | 'range'
   dupMode: saved.dupMode || 'latest',
   person: saved.person || null,
   preset: saved.preset || '7',
-  heatMode: saved.heatMode || 'check', // 'check' (có/không) or 'count' (số lượng)
-  catFilter: saved.catFilter || 'all',  // 'all' | 'online' | 'care' | 'field' | 'budget' | 'm0'..'m15'
-  date: null, from: null, to: null,
-  sort: {key:'total', dir:-1},
+  heatMode: saved.heatMode || 'check',
+  catFilter: saved.catFilter || 'kpi', // 'kpi' | 'all' | 'online' | 'care' | 'field' | 'budget' | 'm0'..'m15'
+  kpiSub: saved.kpiSub || 'summary',   // 'summary' | 'online' | 'offline'
+  date: null,
+  weekStart: null,                     // YYYY-MM-DD (Thứ 2)
+  monthYm: null,                       // YYYY-MM
+  from: null, to: null,
+  sort: {key:'score_total', dir:-1},
   openDay: null
 };
 
-// Migrate old scope value
 if (S.scope === 'team') S.scope = 'all';
 
 function persist(){
   localStorage.setItem('pkd-dash', JSON.stringify({
     tab:S.tab, scope:S.scope, mode:S.mode, dupMode:S.dupMode,
     person:S.person, preset:S.preset, heatMode:S.heatMode, catFilter:S.catFilter,
-    theme:document.documentElement.dataset.theme
+    kpiSub:S.kpiSub, theme:document.documentElement.dataset.theme
   }));
 }
 if (saved.theme) document.documentElement.dataset.theme = saved.theme;
 else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
 
-// Cho phép mở nhanh qua link: dashboard.html?tab=person&person=PT13&team=pkd2
 { const q = new URLSearchParams(location.search);
   if (q.get('tab')) S.tab = q.get('tab');
   if (q.get('person')) S.person = q.get('person').toUpperCase();
@@ -697,8 +821,8 @@ else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentEl
 
 const D = {
   raw:[],
-  teams:[],       // [{ id:'pkd1', name:'PHÒNG KINH DOANH 1', shortName:'PKD 1', mark:'PKD1', members:[] }, ...]
-  teamMap: new Map(), // code -> team
+  teams:[],
+  teamMap: new Map(),
   all:[],
   byCode:new Map(),
   recs:[],
@@ -725,15 +849,15 @@ function parseCSV(text){
   if (f !== '' || row.length){ row.push(f); rows.push(row); }
   return rows;
 }
-async function fetchCSV(sheet){
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheet)}&_=${Date.now()}`;
+async function fetchCSV(sheet, sid = SHEET_ID){
+  const url = `https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheet)}&_=${Date.now()}`;
   const r = await fetch(url, {cache:'no-store'});
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const t = await r.text();
   if (/^\s*</.test(t)) throw new Error('not csv');
   return parseCSV(t);
 }
-function fetchJSONP(sheet){
+function fetchJSONP(sheet, sid = SHEET_ID){
   return new Promise((res, rej) => {
     const cb = '__gv' + Math.random().toString(36).slice(2);
     const s = document.createElement('script');
@@ -748,24 +872,53 @@ function fetchJSONP(sheet){
       res(out);
     };
     s.onerror = () => { done(); rej(new Error('network')); };
-    s.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=responseHandler:${cb}&sheet=${encodeURIComponent(sheet)}&_=${Date.now()}`;
+    s.src = `https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=responseHandler:${cb}&sheet=${encodeURIComponent(sheet)}&_=${Date.now()}`;
     document.head.appendChild(s);
   });
 }
-async function loadSheet(sheet){
-  try { return {rows: await fetchCSV(sheet), via:'csv'}; }
-  catch(e){ return {rows: await fetchJSONP(sheet), via:'jsonp'}; }
+async function loadSheet(sheet, sid = SHEET_ID){
+  try { return {rows: await fetchCSV(sheet, sid), via:'csv'}; }
+  catch(e){ return {rows: await fetchJSONP(sheet, sid), via:'jsonp'}; }
 }
 
 function setSync(state, text){
   const el = $('#sync'); el.dataset.s = state; el.querySelector('span').textContent = text; el.title = text;
 }
 
+// Đồng bộ định mức tuần từ sheet KPI_TUAN nếu có thay đổi trên Google Sheet
+function syncWeeklyTargetsFromSheet(rows){
+  if (!rows || rows.length < 40) return;
+  const parseKpiNum = v => {
+    const s = String(v ?? '').replace(/\./g, '').replace(',', '.').trim();
+    const n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  };
+  const rOnline = rows.find(r => /^1$/.test(String(r[0]||'').trim()) && parseKpiNum(r[3]) > 0);
+  const rOffline = rows.slice(30).find(r => /^1$/.test(String(r[0]||'').trim()) && parseKpiNum(r[3]) > 0);
+  if (rOnline){
+    for (let i = 0; i < 6; i++){
+      const ct = parseKpiNum(rOnline[3 + i*4]);
+      if (ct > 0) KPI_SPECS[i].weekCt = ct;
+    }
+  }
+  if (rOffline){
+    for (let i = 0; i < 6; i++){
+      const ct = parseKpiNum(rOffline[3 + i*4]);
+      if (ct > 0) KPI_SPECS[6 + i].weekCt = ct;
+    }
+  }
+}
+
 async function load(manual){
   const btn = $('#btnRefresh'); btn.classList.add('spin'); btn.disabled = true;
   setSync('load', 'Đang đồng bộ…');
   try {
-    const [d, k] = await Promise.all([loadSheet('Data'), loadSheet('KEY')]);
+    const [d, k, kpiRes] = await Promise.all([
+      loadSheet('Data', SHEET_ID),
+      loadSheet('KEY', SHEET_ID),
+      loadSheet('KPI_TUAN', KPI_SHEET_ID).catch(() => null)
+    ]);
+    if (kpiRes && kpiRes.rows) syncWeeklyTargetsFromSheet(kpiRes.rows);
     build(d.rows, k.rows);
     D.source = 'live'; D.loadedAt = new Date();
     setSync('ok', 'Cập nhật ' + D.loadedAt.toLocaleTimeString('vi-VN', {hour:'2-digit', minute:'2-digit'}));
@@ -802,7 +955,6 @@ function parseTs(s){
   if (!m) return null;
   return new Date(+m[3], +m[1]-1, +m[2], +(m[4]||0), +(m[5]||0), +(m[6]||0));
 }
-// Hiệu chỉnh "Ngày ghi nhận" khi người nhập gõ nhầm định dạng ngày/tháng hoặc năm
 function fixDate(raw, ts){
   const tsDay = new Date(ts.getFullYear(), ts.getMonth(), ts.getDate());
   const m = String(raw || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{1,4})/);
@@ -815,7 +967,7 @@ function fixDate(raw, ts){
   mk(a, b); mk(b, a);
   let best = null, bs = Infinity;
   for (const d of cands){
-    const diff = (tsDay - d) / 864e5;           // số ngày trước thời điểm nộp
+    const diff = (tsDay - d) / 864e5;
     const score = diff < -1 ? 1e6 - diff : Math.abs(diff);
     if (score < bs){ bs = score; best = d; }
   }
@@ -831,7 +983,6 @@ const num = v => {
 };
 
 function build(dataRows, keyRows){
-  // 1. Parse KEY sheet (Phòng Kinh Doanh 1, 2, 3...)
   D.teams = [];
   D.teamMap = new Map();
   const firstKeyRow = keyRows[0] || [];
@@ -850,7 +1001,6 @@ function build(dataRows, keyRows){
     }
   }
 
-  // Populate team members from rows below
   for (const t of detectedTeams){
     for (let r = 1; r < keyRows.length; r++){
       const row = keyRows[r] || [];
@@ -869,16 +1019,13 @@ function build(dataRows, keyRows){
     }
   }
 
-  // Sort teams logically: PKD 1, PKD 2, PKD 3
   detectedTeams.sort((a, b) => a.num - b.num);
   D.teams = detectedTeams;
 
-  // 2. Parse Data sheet
   const head = (dataRows[0] || []).map(norm);
   const col = (name, fb) => { const i = head.indexOf(norm(name)); return i >= 0 ? i : fb; };
   const iTs = col('Dấu thời gian', 0), iWho = col('TVBH (Mã | Họ tên)', 1), iDate = col('Ngày ghi nhận', 2);
   const iLink = col('Link/bằng chứng', 19);
-  // Column "Ngân sách quảng cáo hiện tại trong tháng (VNĐ)"
   let iBudget = head.findIndex(h => /ngân sách/i.test(h));
   if (iBudget < 0) iBudget = 20;
 
@@ -905,15 +1052,10 @@ function build(dataRows, keyRows){
   D.raw.sort((a, b) => a.ts - b.ts);
   D.fixedCount = D.raw.filter(r => r.dateFixed).length;
 
-  // Build all members list
   const memberMap = new Map();
-  // Add all members from KEY teams first
   for (const t of D.teams){
-    for (const m of t.members){
-      memberMap.set(m.code, m);
-    }
+    for (const m of t.members) memberMap.set(m.code, m);
   }
-  // Add any extra members from Data if not already in KEY
   for (const r of D.raw){
     if (!memberMap.has(r.code)){
       memberMap.set(r.code, {
@@ -925,7 +1067,6 @@ function build(dataRows, keyRows){
   }
 
   D.all = [...memberMap.values()].sort((a, b) => {
-    // Sort by team order first, then by code
     const tA = D.teams.find(t => t.id === a.teamId)?.num || 999;
     const tB = D.teams.find(t => t.id === b.teamId)?.num || 999;
     if (tA !== tB) return tA - tB;
@@ -948,7 +1089,6 @@ function aggregate(){
     const vals = S.dupMode === 'sum'
       ? METRICS.map((_, i) => e.subs.reduce((s, x) => s + x.vals[i], 0))
       : last.vals.slice();
-    // For budget: take latest budget of the day
     const budget = last.budget;
     const g = {online:0, care:0, field:0};
     METRICS.forEach((m, i) => g[m.g] += vals[i]);
@@ -980,7 +1120,6 @@ const members = () => {
 
 const recOf = (code, day) => D.byCode.get(code)?.get(day) || null;
 
-// Lấy ngân sách quảng cáo hiện tại (mới nhất trong tháng/kỳ) của thành viên
 function memberCurrentBudget(code, upToDate){
   const mRecs = [...(D.byCode.get(code)?.values() || [])].sort((a,b) => a.date.localeCompare(b.date));
   const valid = upToDate ? mRecs.filter(r => r.date <= upToDate) : mRecs;
@@ -999,6 +1138,8 @@ function initDates(){
     const ds = D.recs.filter(r => codes.has(r.code) && r.date <= t).map(r => r.date).sort();
     S.date = ds[ds.length-1] || t;
   }
+  S.weekStart = mondayOf(S.date);
+  S.monthYm = S.date.slice(0, 7);
   applyPreset(S.preset, true);
 }
 function applyPreset(p, silent){
@@ -1012,9 +1153,15 @@ function applyPreset(p, silent){
 
 function period(){
   if (S.mode === 'day') return [S.date];
+  if (S.mode === 'week') return range(S.weekStart, addDays(S.weekStart, 6));
+  if (S.mode === 'month') return range(monthStartOf(S.monthYm), monthEndOf(S.monthYm));
   return range(S.from, S.to);
 }
 function prevPeriod(){
+  if (S.mode === 'month'){
+    const pm = shiftMonth(S.monthYm, -1);
+    return range(monthStartOf(pm), monthEndOf(pm));
+  }
   const p = period(); const n = p.length;
   return range(addDays(p[0], -n), addDays(p[0], -1));
 }
@@ -1022,12 +1169,73 @@ function trendDays(){
   if (S.mode === 'day') return range(addDays(S.date, -13), S.date);
   const p = period(); return p.length > 92 ? p.slice(-92) : p;
 }
+
+/* ---------------- KPI & Scoring Engine ---------------- */
+// Tính hệ số định mức (CT_kỳ = weekCt * factor) và Tiến độ thời gian của kỳ (0..1)
+function periodScoringMeta(){
+  const days = period();
+  const t = todayIso();
+  const totalDays = days.length;
+  let elapsed = 0;
+  if (days[totalDays - 1] < t) elapsed = totalDays;
+  else if (days[0] > t) elapsed = 0;
+  else elapsed = dayDiff(days[0], t) + 1;
+
+  const progress = totalDays > 0 ? Math.max(0, Math.min(1, elapsed / totalDays)) : 0;
+
+  let ctFactor = totalDays / 7;
+  let hasWeek5Half = false;
+  if (S.mode === 'month'){
+    // Tuần 5 tính 0,5 định mức nếu có (tháng > 28 ngày => 4.5, ngược lại 4.0)
+    hasWeek5Half = totalDays > 28;
+    ctFactor = hasWeek5Half ? 4.5 : 4.0;
+  } else if (S.mode === 'week'){
+    ctFactor = 1.0;
+  } else if (S.mode === 'day'){
+    ctFactor = 1 / 7;
+  }
+
+  return {totalDays, elapsed, progress, ctFactor, hasWeek5Half};
+}
+
+function calcMemberScore(vals, meta){
+  const items = KPI_SPECS.map(sp => {
+    const th = sp.cols.reduce((s, ci) => s + (vals[ci] || 0), 0);
+    const ct = sp.weekCt * meta.ctFactor;
+    const expected = ct * meta.progress;
+    const pace = expected > 0 ? th / expected : (th > 0 ? 1 : 0);
+    const cappedPace = Math.min(1, Math.max(0, pace));
+    const rem = Math.max(0, Math.ceil(ct - th)); // làm tròn lên của (CT - TH), không bù chéo
+    const pts = cappedPace * sp.weight;
+    return {sp, th, ct, expected, pace, cappedPace, rem, pts};
+  });
+
+  const onlineItems = items.filter(x => x.sp.group === 'online');
+  const offlineItems = items.filter(x => x.sp.group === 'offline');
+
+  // Điểm Online = Nhịp Online % × 60; Điểm Offline = Nhịp Offline % × 40
+  const scoreOnline = onlineItems.reduce((s, x) => s + x.pts, 0);
+  const scoreOffline = offlineItems.reduce((s, x) => s + x.pts, 0);
+  const paceOnline = scoreOnline / 60;   // tỷ lệ 0..1
+  const paceOffline = scoreOffline / 40; // tỷ lệ 0..1
+  const totalScore = scoreOnline + scoreOffline;
+  const eff6040 = totalScore / 100;
+  const eff5050 = (paceOnline + paceOffline) / 2;
+
+  return {items, scoreOnline, scoreOffline, paceOnline, paceOffline, totalScore, eff6040, eff5050};
+}
+
 function agg(ms, days){
+  const meta = periodScoringMeta();
   const by = new Map();
-  const tot = {vals: METRICS.map(() => 0), g:{online:0, care:0, field:0}, total:0, budgetSum:0, latestBudgetTotal:0, pairs:0};
+  const tot = {
+    vals: METRICS.map(() => 0), g:{online:0, care:0, field:0}, total:0, budgetSum:0, latestBudgetTotal:0, pairs:0,
+    kpi: KPI_SPECS.map(sp => ({sp, th:0, ct:0, remSum:0})),
+    avgScoreOnline:0, avgScoreOffline:0, avgPaceOnline:0, avgPaceOffline:0, avgTotalScore:0, avgEff6040:0, avgEff5050:0
+  };
   for (const m of ms){
     const a = {m, vals: METRICS.map(() => 0), g:{online:0, care:0, field:0}, total:0, days:0, recs:[],
-      dailyBudget:{}, latestBudget: 0};
+      dailyBudget:{}, latestBudget: 0, score: null};
     for (const d of days){
       const r = recOf(m.code, d); if (!r) continue;
       a.days++; a.recs.push(r);
@@ -1036,17 +1244,45 @@ function agg(ms, days){
       a.total += r.total; tot.total += r.total; tot.pairs++;
       if (r.budget > 0) a.dailyBudget[d] = r.budget;
     }
-    // Ngân sách hiện tại của nhân sự tính đến ngày cuối kỳ
     a.latestBudget = memberCurrentBudget(m.code, days[days.length-1]);
     tot.latestBudgetTotal += a.latestBudget;
+    a.score = calcMemberScore(a.vals, meta);
+
+    a.score.items.forEach((it, idx) => {
+      tot.kpi[idx].th += it.th;
+      tot.kpi[idx].ct += it.ct;
+      tot.kpi[idx].remSum += it.rem; // không bù chéo giữa các TVBH
+    });
+    tot.avgScoreOnline += a.score.scoreOnline;
+    tot.avgScoreOffline += a.score.scoreOffline;
+    tot.avgPaceOnline += a.score.paceOnline;
+    tot.avgPaceOffline += a.score.paceOffline;
+    tot.avgTotalScore += a.score.totalScore;
+    tot.avgEff6040 += a.score.eff6040;
+    tot.avgEff5050 += a.score.eff5050;
+
     by.set(m.code, a);
   }
+  const n = ms.length || 1;
+  tot.avgScoreOnline /= n;
+  tot.avgScoreOffline /= n;
+  tot.avgPaceOnline /= n;
+  tot.avgPaceOffline /= n;
+  tot.avgTotalScore /= n;
+  tot.avgEff6040 /= n;
+  tot.avgEff5050 /= n;
+  tot.meta = meta;
   return {by, tot};
 }
 
 /* ---------------- render: shell ---------------- */
 function periodLabel(){
   if (S.mode === 'day') return `${relDay(S.date)}, ${dmy(S.date)}`;
+  if (S.mode === 'week') return `Tuần ${dm(S.weekStart)} → ${dm(addDays(S.weekStart, 6))}`;
+  if (S.mode === 'month'){
+    const [y,m] = S.monthYm.split('-');
+    return `Tháng ${m}/${y}`;
+  }
   return `${dm(S.from)} → ${dm(S.to)} (${period().length} ngày)`;
 }
 
@@ -1054,7 +1290,6 @@ function renderControls(){
   $$('#tabs button').forEach(b => { const on = b.dataset.tab === S.tab; b.setAttribute('aria-pressed', on); b.setAttribute('aria-selected', on); });
   $$('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
 
-  // Render Dynamic Scope Seg Buttons (Tất cả, PKD 1, PKD 2, PKD 3...)
   const teamButtons = [
     `<button data-scope="all"${S.scope === 'all' ? ' aria-pressed="true"' : ''}>Tất cả (${D.all.length})</button>`,
     ...D.teams.map(t => `<button data-scope="${t.id}"${S.scope === t.id ? ' aria-pressed="true"' : ''}>${esc(t.shortName)} (${t.members.length})</button>`)
@@ -1073,19 +1308,43 @@ function renderControls(){
   }
 
   $('#dayCtl').hidden = S.mode !== 'day';
+  $('#weekCtl').hidden = S.mode !== 'week';
+  $('#monthCtl').hidden = S.mode !== 'month';
   $('#rangeCtl').hidden = S.mode !== 'range';
+
+  // Day controls
   const lbl = isMobile() ? `${DOW[dowOf(S.date)]}, ${dm(S.date)}` : `${relDay(S.date)}, ${dmy(S.date)}`;
   $('#dayLabel').textContent = lbl;
   $('#dayInput').value = S.date;
   $('#nextDay').disabled = S.date >= todayIso();
   $('#btnToday').hidden = S.date === todayIso();
+
+  // Week controls
+  const wEnd = addDays(S.weekStart, 6);
+  const curW = mondayOf(todayIso());
+  $('#weekLabel').textContent = `${dm(S.weekStart)} → ${dm(wEnd)}`;
+  $('#weekInput').value = S.weekStart;
+  $('#nextWeek').disabled = S.weekStart >= curW;
+  $('#btnThisWeek').hidden = S.weekStart === curW;
+
+  // Month controls
+  const curYm = todayIso().slice(0, 7);
+  const [my, mm] = S.monthYm.split('-');
+  const mDays = range(monthStartOf(S.monthYm), monthEndOf(S.monthYm)).length;
+  $('#monthLabel').textContent = `T${mm}/${my} (${mDays > 28 ? '4,5' : '4'} tuần)`;
+  $('#monthInput').value = S.monthYm;
+  $('#nextMonth').disabled = S.monthYm >= curYm;
+  $('#btnThisMonth').hidden = S.monthYm === curYm;
+
+  // Range controls
   $('#preset').value = S.preset;
   $('#fromInput').value = S.from; $('#toInput').value = S.to;
   $('#dupMode').value = S.dupMode;
 
   $('#footInfo').innerHTML = `${D.raw.length} lượt nộp · ${D.recs.length} báo cáo ngày` +
     (D.fixedCount ? ` · <span title="Ngày ghi nhận bị nhập sai định dạng hoặc năm; đã tự suy ra từ thời điểm nộp">${D.fixedCount} lượt đã tự hiệu chỉnh ngày</span>` : '') +
-    ` · <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit" target="_blank" rel="noopener">Mở Google Sheet</a>`;
+    ` · <a href="https://docs.google.com/spreadsheets/d/${SHEET_ID}/edit" target="_blank" rel="noopener">Sheet Data</a>` +
+    ` · <a href="https://docs.google.com/spreadsheets/d/${KPI_SHEET_ID}/edit" target="_blank" rel="noopener">Sheet Chỉ tiêu</a>`;
 }
 
 function render(){
@@ -1105,6 +1364,18 @@ function deltaHtml(cur, prev){
 }
 const prevLabel = () => S.mode === 'day' ? 'so với hôm trước' : 'so với kỳ trước';
 
+function pctClass(p){
+  const pct = p * 100;
+  if (pct >= 80) return 'ok';
+  if (pct >= 50) return 'warn';
+  return 'miss';
+}
+function paceText(meta){
+  const pct = Math.round(meta.progress * 100);
+  const w5 = S.mode === 'month' && meta.hasWeek5Half ? ' · Tuần 5 tính 0,5 ĐM' : '';
+  return `Tiến độ kỳ: <b>${meta.elapsed}/${meta.totalDays} ngày (${pct}%)</b>${w5}`;
+}
+
 /* ---------------- render: team ---------------- */
 function renderTeam(){
   const ms = members(), days = period();
@@ -1114,17 +1385,18 @@ function renderTeam(){
   const n = ms.length, nd = days.length;
   if (S.mode === 'day'){
     const done = ms.filter(m => recOf(m.code, S.date)), miss = ms.filter(m => !recOf(m.code, S.date));
-    done.sort((a, b) => recOf(b.code, S.date).total - recOf(a.code, S.date).total);
+    done.sort((a, b) => (A.by.get(b.code)?.score.totalScore || 0) - (A.by.get(a.code)?.score.totalScore || 0));
     $('#rcTitle').textContent = 'Điểm danh báo cáo';
     $('#rcSub').textContent = `${relDay(S.date)}, ${dmy(S.date)}` + (S.date === todayIso() && miss.length ? ' · cập nhật theo thời gian thực' : '');
     $('#rcNum').innerHTML = `${done.length}<small>/${n}</small>`;
     $('#rcBar').style.width = (n ? done.length / n * 100 : 0) + '%';
     const chip = (m, ok) => {
       const r = recOf(m.code, S.date);
+      const sc = A.by.get(m.code)?.score;
       const tag = S.scope === 'all' && m.teamShort ? `<span class="team-tag">${esc(m.teamShort)}</span>` : '';
       return `<button class="person ${ok ? '' : 'miss'}" data-person="${esc(m.code)}" title="${esc(m.code + ' · ' + m.name + (m.teamShort ? ' (' + m.teamShort + ')' : ''))}">
         ${avatar(m)}<span><span class="nm">${esc(shortName(m.name))}${tag}</span><br>
-        <span class="meta">${ok ? `<span class="val">${fmt(r.total)}</span> HĐ${r.budget ? ' · ' + fmtVND(r.budget, true) : ''} · ${r.ts.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}${r.subs.length > 1 ? ' · ' + r.subs.length + ' lần' : ''}` : 'Chưa báo cáo'}</span></span></button>`;
+        <span class="meta">${ok ? `<span class="val">${fmt(sc.totalScore)}đ</span> · ${fmt(r.total)} HĐ${r.budget ? ' · ' + fmtVND(r.budget, true) : ''} · ${r.ts.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}` : 'Chưa báo cáo'}</span></span></button>`;
     };
     $('#rcGroups').innerHTML =
       (miss.length ? `<div><div class="rc-label">Chưa báo cáo <b>${miss.length}</b></div><div class="people">${miss.map(m => chip(m, false)).join('')}</div></div>` : '') +
@@ -1133,16 +1405,16 @@ function renderTeam(){
   } else {
     const rate = n && nd ? A.tot.pairs / (n * nd) : 0;
     $('#rcTitle').textContent = 'Mức độ báo cáo đều đặn';
-    $('#rcSub').textContent = `${dmy(S.from)} → ${dmy(S.to)} · ${A.tot.pairs}/${n*nd} lượt-ngày`;
+    $('#rcSub').textContent = `${dmy(days[0])} → ${dmy(days[days.length-1])} · ${A.tot.pairs}/${n*nd} lượt-ngày`;
     $('#rcNum').innerHTML = `${Math.round(rate*100)}<small>%</small>`;
     $('#rcBar').style.width = rate*100 + '%';
-    const list = ms.map(m => ({m, a: A.by.get(m.code)})).sort((x, y) => x.a.days - y.a.days || x.a.total - y.a.total);
+    const list = ms.map(m => ({m, a: A.by.get(m.code)})).sort((x, y) => x.a.days - y.a.days || x.a.score.totalScore - y.a.score.totalScore);
     const low = list.filter(x => x.a.days / nd < 0.6), ok = list.filter(x => x.a.days / nd >= 0.6).reverse();
     const chip = x => {
       const tag = S.scope === 'all' && x.m.teamShort ? `<span class="team-tag">${esc(x.m.teamShort)}</span>` : '';
       return `<button class="person ${x.a.days / nd < 0.6 ? 'miss' : ''}" data-person="${esc(x.m.code)}" title="${esc(x.m.code + ' · ' + x.m.name + (x.m.teamShort ? ' (' + x.m.teamShort + ')' : ''))}">
         ${avatar(x.m)}<span><span class="nm">${esc(shortName(x.m.name))}${tag}</span><br>
-        <span class="meta">${x.a.days}/${nd} ngày <span class="mini-bar"><i style="width:${x.a.days/nd*100}%"></i></span> · ${fmt(x.a.total)} HĐ${x.a.latestBudget ? ' · ' + fmtVND(x.a.latestBudget, true) : ''}</span></span></button>`;
+        <span class="meta"><b style="color:var(--g-score)">${fmt(x.a.score.totalScore)}đ</b> · ${x.a.days}/${nd} ngày · ${fmt(x.a.total)} HĐ</span></span></button>`;
     };
     $('#rcGroups').innerHTML =
       (low.length ? `<div><div class="rc-label">Báo cáo dưới 60% số ngày <b>${low.length}</b></div><div class="people">${low.map(chip).join('')}</div></div>` : '') +
@@ -1166,6 +1438,37 @@ function renderTeam(){
       <div class="d"><span class="delta up" style="background:var(--g-budget-bg);color:var(--g-budget)">${budgetRunners.length}/${ms.length} TVBH</span><span>TB ${fmtVND(avgBudgetPerRunner, true)}</span></div></div>`
   ].join('');
 
+  // 2b. Score Summary Strip
+  const t = A.tot;
+  $('#teamPacePill').innerHTML = paceText(t.meta);
+  $('#teamScoreStrip').innerHTML = `
+    <div class="sc-box primary">
+      <div class="lbl"><span>Tổng điểm TVBH (TB)</span><span>/ 100</span></div>
+      <div class="v">${fmt(t.avgTotalScore)}</div>
+      <div class="sub">Điểm Online + Điểm Offline</div>
+    </div>
+    <div class="sc-box">
+      <div class="lbl"><span>Điểm Online (TB)</span><span style="color:var(--g-online)">× 60</span></div>
+      <div class="v" style="color:var(--g-online)">${fmt(t.avgScoreOnline)}</div>
+      <div class="sub">Nhịp Online: <b>${Math.round(t.avgPaceOnline*100)}%</b></div>
+    </div>
+    <div class="sc-box">
+      <div class="lbl"><span>Điểm Offline (TB)</span><span style="color:var(--g-field)">× 40</span></div>
+      <div class="v" style="color:var(--g-field)">${fmt(t.avgScoreOffline)}</div>
+      <div class="sub">Nhịp Offline: <b>${Math.round(t.avgPaceOffline*100)}%</b></div>
+    </div>
+    <div class="sc-box">
+      <div class="lbl"><span>Hiệu suất TB (60/40)</span></div>
+      <div class="v">${fmt(t.avgEff6040 * 100)}%</div>
+      <div class="sub">(Điểm On + Điểm Off) / 100</div>
+    </div>
+    <div class="sc-box">
+      <div class="lbl"><span>Hiệu suất TB (50/50)</span></div>
+      <div class="v">${fmt(t.avgEff5050 * 100)}%</div>
+      <div class="sub">(Nhịp On % + Nhịp Off %) / 2</div>
+    </div>
+  `;
+
   // 3. Trend chart
   const td = trendDays();
   $('#trendSub').textContent = S.mode === 'day' ? `14 ngày đến ${dm(S.date)} · bấm cột để chọn ngày` : `${td.length} ngày · bấm cột để xem ngày đó`;
@@ -1181,7 +1484,7 @@ function renderTeam(){
   // 5. Attendance / Heatmap with Check Mode
   renderHeat(ms, td);
 
-  // 6. Filterable Data Table / Budget Table
+  // 6. Filterable Data Table / KPI Table / Budget Table
   renderTable(ms, A);
 }
 
@@ -1249,7 +1552,6 @@ function renderCats(sel, vals, avg){
 
 /* ---------------- render: heatmap / attendance map ---------------- */
 function renderHeat(ms, days){
-  // update buttons state
   $$('#heatModeSeg button').forEach(b => b.classList.toggle('active', b.dataset.heat === S.heatMode));
 
   if (S.heatMode === 'check'){
@@ -1282,7 +1584,6 @@ function renderHeat(ms, days){
       const bgtStr = r.budget ? ` · QC: ${fmtVND(r.budget, true)}` : '';
       return `<button class="hc chk-yes${sel}" data-cell="${esc(m.code)}|${d}" title="${esc(t)}: Đã báo cáo ${fmt(r.total)} HĐ${bgtStr} · ${r.ts.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>`;
     } else {
-      // count mode
       if (!r) return `<button class="hc none${sel}" data-cell="${esc(m.code)}|${d}" title="${esc(t)}: chưa báo cáo" aria-label="${esc(t)}: chưa báo cáo">–</button>`;
       if (!r.total) return `<button class="hc zero${sel}" data-cell="${esc(m.code)}|${d}" title="${esc(t)}: báo cáo 0 hoạt động">0</button>`;
       const p = 14 + Math.round(Math.sqrt(r.total / max) * 78);
@@ -1291,7 +1592,6 @@ function renderHeat(ms, days){
     }
   };
 
-  // daily count of reported members
   const dayReporters = days.map(d => ms.filter(m => recOf(m.code, d)).length);
 
   $('#heat').innerHTML = `
@@ -1331,7 +1631,6 @@ function renderHeat(ms, days){
 
 /* ---------------- render: data table & category filters ---------------- */
 function renderTable(ms, A){
-  // update filter tabs
   $$('#catTabs .cat-pill').forEach(b => {
     b.classList.toggle('active', b.dataset.cat === S.catFilter);
   });
@@ -1344,21 +1643,158 @@ function renderTable(ms, A){
     selMetric.classList.remove('active');
   }
 
-  // Branch 1: Dedicated Ad Budget Table!
+  $('#kpiSubbar').hidden = S.catFilter !== 'kpi';
+
+  if (S.catFilter === 'kpi'){
+    $('#budgetSummaryBox').hidden = true;
+    renderKpiScoreTable(ms, A);
+    return;
+  }
+
   if (S.catFilter === 'budget'){
     renderBudgetTable(ms, A);
     return;
   }
 
-  // Branch 2: Single Metric Daily Matrix Table!
   if (S.catFilter.startsWith('m')){
     renderSingleMetricTable(ms, A, +S.catFilter.slice(1));
     return;
   }
 
-  // Branch 3: Standard / Category Table (all | online | care | field)
   $('#budgetSummaryBox').hidden = true;
   renderStandardTable(ms, A);
+}
+
+function renderKpiScoreTable(ms, A){
+  $$('#kpiSubSeg button').forEach(b => b.classList.toggle('active', b.dataset.ksub === S.kpiSub));
+  const meta = A.tot.meta;
+  const t = currentTeam();
+  const scopeLabel = t ? t.shortName : 'Toàn bộ';
+
+  $('#tableTitle').textContent = `Bảng điểm KPI & Tiến độ · ${scopeLabel}`;
+  $('#tableSub').textContent = `${periodLabel()} · ${paceText(meta).replace(/<\/?b>/g, '')}`;
+  $('#kpiSubNote').textContent = S.kpiSub === 'summary'
+    ? 'Tổng hợp điểm & hiệu suất 60/40 vs 50/50'
+    : 'Ô hiển thị: TH / CT · % NHỊP · CÒN (không bù chéo giữa các TVBH)';
+
+  const rows = ms.map(m => A.by.get(m.code));
+  const {key, dir} = S.sort;
+
+  const sortVal = (a, k) => {
+    const sc = a.score;
+    if (k === 'name') return a.m.name;
+    if (k === 'score_total' || k === 'total') return sc.totalScore;
+    if (k === 'score_online') return sc.scoreOnline;
+    if (k === 'score_offline') return sc.scoreOffline;
+    if (k === 'eff6040') return sc.eff6040;
+    if (k === 'eff5050') return sc.eff5050;
+    if (k === 'days') return a.days;
+    if (k.startsWith('k_')){
+      const idx = +k.slice(2);
+      return sc.items[idx]?.pace || 0;
+    }
+    return sc.totalScore;
+  };
+
+  rows.sort((x, y) => {
+    if (key === 'name') return dir * x.m.name.localeCompare(y.m.name, 'vi');
+    return dir * (sortVal(x, key) - sortVal(y, key)) || x.m.name.localeCompare(y.m.name, 'vi');
+  });
+
+  const ar = k => key === k ? `<span class="ar">${dir > 0 ? '▲' : '▼'}</span>` : '';
+
+  if (S.kpiSub === 'summary'){
+    $('#teamTable').innerHTML = `
+      <thead>
+        <tr class="cols">
+          <th data-sort="name" class="${key === 'name' ? 'sorted' : ''}">Thành viên${ar('name')}</th>
+          <th data-sort="days" class="${key === 'days' ? 'sorted' : ''}">Ngày BC${ar('days')}</th>
+          <th data-sort="score_online" class="${key === 'score_online' ? 'sorted' : ''}" style="color:var(--g-online)">Điểm Online (/60)${ar('score_online')}</th>
+          <th data-sort="score_offline" class="${key === 'score_offline' ? 'sorted' : ''}" style="color:var(--g-field)">Điểm Offline (/40)${ar('score_offline')}</th>
+          <th data-sort="score_total" class="${key === 'score_total' || key === 'total' ? 'sorted' : ''}" style="color:var(--g-score)">Tổng điểm (/100)${ar('score_total')}</th>
+          <th data-sort="eff6040" class="${key === 'eff6040' ? 'sorted' : ''}">HS TB 60/40${ar('eff6040')}</th>
+          <th data-sort="eff5050" class="${key === 'eff5050' ? 'sorted' : ''}">HS TB 50/50${ar('eff5050')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map(a => {
+          const sc = a.score;
+          const tag = S.scope === 'all' && a.m.teamShort ? `<span class="team-tag">${esc(a.m.teamShort)}</span>` : '';
+          return `<tr data-person="${esc(a.m.code)}">
+            <td><div class="nmcell">${avatar(a.m)}<div>${esc(a.m.name)}<small>${esc(a.m.code)}${tag}</small></div></div></td>
+            <td>${a.days}<span class="muted">/${meta.totalDays}</span></td>
+            <td><div class="kpi-cell"><span class="main" style="color:var(--g-online)">${fmt(sc.scoreOnline)}</span><span class="sub">Nhịp ${Math.round(sc.paceOnline*100)}%</span></div></td>
+            <td><div class="kpi-cell"><span class="main" style="color:var(--g-field)">${fmt(sc.scoreOffline)}</span><span class="sub">Nhịp ${Math.round(sc.paceOffline*100)}%</span></div></td>
+            <td class="scr">${fmt(sc.totalScore)}</td>
+            <td><span class="badge-pct ${pctClass(sc.eff6040)}">${fmt(sc.eff6040 * 100)}%</span></td>
+            <td><span class="badge-pct ${pctClass(sc.eff5050)}">${fmt(sc.eff5050 * 100)}%</span></td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Trung bình nhóm (${rows.length})</td>
+          <td>${fmt(A.tot.pairs / (rows.length || 1))}</td>
+          <td style="color:var(--g-online)">${fmt(A.tot.avgScoreOnline)} (${Math.round(A.tot.avgPaceOnline*100)}%)</td>
+          <td style="color:var(--g-field)">${fmt(A.tot.avgScoreOffline)} (${Math.round(A.tot.avgPaceOffline*100)}%)</td>
+          <td class="scr">${fmt(A.tot.avgTotalScore)}</td>
+          <td>${fmt(A.tot.avgEff6040 * 100)}%</td>
+          <td>${fmt(A.tot.avgEff5050 * 100)}%</td>
+        </tr>
+      </tfoot>`;
+    return;
+  }
+
+  // 6 Online or 6 Offline indicators matrix
+  const grp = S.kpiSub; // 'online' | 'offline'
+  const idxs = KPI_SPECS.map((sp, i) => ({sp, i})).filter(x => x.sp.group === grp);
+  const gColorVar = grp === 'online' ? 'var(--g-online)' : 'var(--g-field)';
+  const scoreKey = grp === 'online' ? 'score_online' : 'score_offline';
+  const maxPts = grp === 'online' ? 60 : 40;
+
+  $('#teamTable').innerHTML = `
+    <thead>
+      <tr class="cols">
+        <th data-sort="name" class="${key === 'name' ? 'sorted' : ''}">Thành viên${ar('name')}</th>
+        <th data-sort="${scoreKey}" class="${key === scoreKey ? 'sorted' : ''}" style="color:${gColorVar}">Điểm (${maxPts}đ)${ar(scoreKey)}</th>
+        ${idxs.map(({sp, i}) => `<th data-sort="k_${i}" class="${key === 'k_' + i ? 'sorted' : ''}" title="${esc(sp.name)} · Trọng số ${sp.weight}đ · CT ${fmt(sp.weekCt * meta.ctFactor)}">${esc(sp.name)} <small style="color:var(--faint)">(${sp.weight}đ)</small>${ar('k_' + i)}</th>`).join('')}
+      </tr>
+    </thead>
+    <tbody>
+      ${rows.map(a => {
+        const sc = a.score;
+        const gPts = grp === 'online' ? sc.scoreOnline : sc.scoreOffline;
+        const gPace = grp === 'online' ? sc.paceOnline : sc.paceOffline;
+        const tag = S.scope === 'all' && a.m.teamShort ? `<span class="team-tag">${esc(a.m.teamShort)}</span>` : '';
+        return `<tr data-person="${esc(a.m.code)}">
+          <td><div class="nmcell">${avatar(a.m)}<div>${esc(a.m.name)}<small>${esc(a.m.code)}${tag}</small></div></div></td>
+          <td><div class="kpi-cell"><span class="main" style="color:${gColorVar}">${fmt(gPts)}</span><span class="sub">${Math.round(gPace*100)}%</span></div></td>
+          ${idxs.map(({i}) => {
+            const it = sc.items[i];
+            const cls = pctClass(it.pace);
+            return `<td><div class="kpi-cell">
+              <span class="main">${fmt(it.th)}<span class="muted" style="font-weight:400">/${fmt(it.ct)}</span></span>
+              <span class="sub"><span class="badge-pct ${cls}">${Math.round(it.pace*100)}%</span> · Còn ${fmtInt(it.rem)}</span>
+            </div></td>`;
+          }).join('')}
+        </tr>`;
+      }).join('')}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>Tổng nhóm (${rows.length})</td>
+        <td style="color:${gColorVar}">TB ${fmt(grp === 'online' ? A.tot.avgScoreOnline : A.tot.avgScoreOffline)}</td>
+        ${idxs.map(({i}) => {
+          const tk = A.tot.kpi[i];
+          const exp = tk.ct * meta.progress;
+          const p = exp > 0 ? tk.th / exp : 0;
+          return `<td><div class="kpi-cell">
+            <span class="main">${fmt(tk.th)}<span class="muted" style="font-weight:400">/${fmt(tk.ct)}</span></span>
+            <span class="sub">${Math.round(p*100)}% · Còn ${fmtInt(tk.remSum)}</span>
+          </div></td>`;
+        }).join('')}
+      </tr>
+    </tfoot>`;
 }
 
 function renderBudgetTable(ms, A){
@@ -1406,7 +1842,6 @@ function renderBudgetTable(ms, A){
   $('#tableTitle').textContent = `Bảng Ngân sách quảng cáo trong tháng (VNĐ) · ${scopeLabel}`;
   $('#tableSub').textContent = `${periodLabel()} · hiển thị mức ngân sách tích luỹ ghi nhận theo từng ngày & hiện tại`;
 
-  // Sort rows
   const rows = ms.map(m => A.by.get(m.code));
   const {key, dir} = S.sort;
   rows.sort((x, y) => {
@@ -1421,8 +1856,6 @@ function renderBudgetTable(ms, A){
   });
 
   const ar = k => key === k ? `<span class="ar">${dir > 0 ? '▲' : '▼'}</span>` : '';
-
-  // Calculate day totals
   const dayTotals = days.map(d => ms.reduce((s, m) => s + (A.by.get(m.code).dailyBudget[d] || 0), 0));
 
   $('#teamTable').innerHTML = `
@@ -1555,7 +1988,6 @@ function tableCols(filter){
     ];
   }
 
-  // All
   return [
     ...base,
     ...GKEYS.map(g => ({key:'g_' + g, label: GROUPS[g].short, g:null, dot:g})),
@@ -1599,7 +2031,7 @@ function renderStandardTable(ms, A){
       ${grpHeader}
       <tr class="cols">
         <th data-sort="name" class="${key === 'name' ? 'sorted' : ''}">Thành viên${ar('name')}</th>
-        ${cols.map((c, i) => `<th data-sort="${c.key}" title="${esc(c.title || c.label)}" class="${key === c.key ? 'sorted' : ''} ${c.g === 'budget' ? 'bgt' : ''}">${c.dot ? `<span class="gtag"><i style="background:var(--g-${c.dot})"></i>${esc(c.label)}</span>` : esc(c.label)}${ar(c.key)}</th>`).join('')}
+        ${cols.map(c => `<th data-sort="${c.key}" title="${esc(c.title || c.label)}" class="${key === c.key ? 'sorted' : ''} ${c.g === 'budget' ? 'bgt' : ''}">${c.dot ? `<span class="gtag"><i style="background:var(--g-${c.dot})"></i>${esc(c.label)}</span>` : esc(c.label)}${ar(c.key)}</th>`).join('')}
       </tr>
     </thead>
     <tbody>
@@ -1633,11 +2065,22 @@ function renderStandardTable(ms, A){
 
 function exportCSV(){
   const ms = members();
+  const days = period();
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   let lines = [];
 
-  if (S.catFilter === 'budget'){
-    const days = period();
+  if (S.catFilter === 'kpi'){
+    const A = agg(ms, days);
+    const headers = ['Mã TVBH', 'Họ tên', 'Phòng', 'Ngày BC', 'Điểm Online', 'Nhịp Online (%)', 'Điểm Offline', 'Nhịp Offline (%)', 'Tổng điểm TVBH', 'Hiệu suất 60/40 (%)', 'Hiệu suất 50/50 (%)'];
+    KPI_SPECS.forEach(sp => headers.push(`${sp.name} - TH`, `${sp.name} - CT`, `${sp.name} - % Nhịp`, `${sp.name} - Còn`));
+    lines.push(headers.map(q).join(','));
+    ms.forEach(m => {
+      const a = A.by.get(m.code); const sc = a.score;
+      const row = [m.code, m.name, m.teamShort || '', a.days, Math.round(sc.scoreOnline*10)/10, Math.round(sc.paceOnline*100), Math.round(sc.scoreOffline*10)/10, Math.round(sc.paceOffline*100), Math.round(sc.totalScore*10)/10, Math.round(sc.eff6040*1000)/10, Math.round(sc.eff5050*1000)/10];
+      sc.items.forEach(it => row.push(it.th, Math.round(it.ct*10)/10, Math.round(it.pace*100) + '%', it.rem));
+      lines.push(row.map(q).join(','));
+    });
+  } else if (S.catFilter === 'budget'){
     const A = agg(ms, days);
     lines.push(['Mã TVBH', 'Họ tên', 'Phòng', 'Ngân sách hiện tại (VNĐ)', ...days.map(d => `${DOW[dowOf(d)]} ${dm(d)}`)].map(q).join(','));
     ms.forEach(m => {
@@ -1647,7 +2090,6 @@ function exportCSV(){
   } else if (S.catFilter.startsWith('m')){
     const mIdx = +S.catFilter.slice(1);
     const metric = METRICS[mIdx];
-    const days = period();
     lines.push(['Mã TVBH', 'Họ tên', 'Phòng', `Tổng ${metric.h}`, ...days.map(d => `${DOW[dowOf(d)]} ${dm(d)}`)].map(q).join(','));
     ms.forEach(m => {
       let sum = 0;
@@ -1660,7 +2102,7 @@ function exportCSV(){
     });
   } else {
     const cols = tableCols(S.catFilter);
-    const A = agg(ms, period());
+    const A = agg(ms, days);
     lines.push(['Mã', 'Họ tên', 'Phòng', ...cols.map(c => c.title || c.label)].map(q).join(','));
     ms.forEach(m => {
       const a = A.by.get(m.code);
@@ -1670,7 +2112,7 @@ function exportCSV(){
 
   const blob = new Blob(['\ufeff' + lines.join('\n')], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-  a.download = `bao-cao_${S.scope}_${S.catFilter}_${S.mode === 'day' ? S.date : S.from + '_' + S.to}.csv`; a.click();
+  a.download = `bao-cao_${S.scope}_${S.catFilter}_${days[0]}_${days[days.length-1]}.csv`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
@@ -1689,10 +2131,10 @@ function renderPerson(){
   const me = ms.find(m => m.code === S.person) || D.all.find(m => m.code === S.person) || ms[0];
   const days = period(), endDay = days[days.length-1];
   const A = agg(ms, days), P = agg([me], prevPeriod());
-  const a = A.by.get(me.code) || {vals: METRICS.map(()=>0), g:{online:0,care:0,field:0}, total:0, days:0, latestBudget:0};
+  const a = A.by.get(me.code) || {vals: METRICS.map(()=>0), g:{online:0,care:0,field:0}, total:0, days:0, latestBudget:0, score: calcMemberScore(METRICS.map(()=>0), A.tot.meta)};
   const pa = P.by.get(me.code) || {total:0};
+  const sc = a.score;
 
-  // picker: list members
   $('#picker').innerHTML = ms.map(m => {
     const done = S.mode === 'day' ? !!recOf(m.code, S.date) : (A.by.get(m.code)?.days > 0);
     const tag = S.scope === 'all' && m.teamShort ? `<small class="team-tag">${esc(m.teamShort)}</small>` : '';
@@ -1701,8 +2143,7 @@ function renderPerson(){
   }).join('');
   requestAnimationFrame(() => { const el = $('#picker [aria-pressed="true"]'); el && el.scrollIntoView({block:'nearest', inline:'nearest'}); });
 
-  // hero
-  const ranked = ms.map(m => A.by.get(m.code) || {m, total:0}).sort((x, y) => y.total - x.total);
+  const ranked = ms.map(m => A.by.get(m.code)).sort((x, y) => y.score.totalScore - x.score.totalScore || y.total - x.total);
   const rank = ranked.findIndex(x => x.m.code === me.code) + 1;
   const allRecs = [...(D.byCode.get(me.code)?.values() || [])].sort((x, y) => x.ts - y.ts);
   const lastSub = allRecs.length ? allRecs.reduce((p, c) => c.ts > p.ts ? c : p) : null;
@@ -1712,14 +2153,85 @@ function renderPerson(){
   $('#hero').innerHTML = `<div class="who">${avatar(me, 'lg')}<div style="min-width:0"><h2>${esc(me.name)}</h2>
     <div class="code">${esc(me.code)}${teamLabel ? ' · ' + esc(teamLabel) : ''} · ${periodLabel()}</div></div></div>
     <div class="hero-stats">
+      <div class="hs"><div class="k">Tổng điểm KPI</div><div class="v scr">${fmt(sc.totalScore)}<small>/100</small></div></div>
       <div class="hs"><div class="k">${S.mode === 'day' ? 'Trạng thái' : 'Ngày báo cáo'}</div><div class="v">${S.mode === 'day'
         ? (a.days ? '<span style="color:var(--ok)">Đã BC</span>' : '<span style="color:var(--miss)">Chưa BC</span>')
         : `${a.days}<small>/${days.length}</small>`}</div></div>
       <div class="hs"><div class="k">Ngân sách QC tháng</div><div class="v bgt">${curBgt ? fmtVND(curBgt, true) : '0 ₫'}</div></div>
       <div class="hs"><div class="k">Chuỗi liên tiếp</div><div class="v">${streakOf(me.code, endDay)}<small> ngày</small></div></div>
-      <div class="hs"><div class="k">Xếp hạng</div><div class="v">${a.total ? '#' + rank : '—'}<small>/${ms.length}</small></div></div>
+      <div class="hs"><div class="k">Xếp hạng điểm</div><div class="v">${sc.totalScore ? '#' + rank : '—'}<small>/${ms.length}</small></div></div>
       <div class="hs"><div class="k">Nộp gần nhất</div><div class="v" style="font-size:14px;padding-top:2px">${lastSub ? `${lastSub.ts.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})} <small>${dm(iso(lastSub.ts))}</small>` : '—'}</div></div>
     </div>`;
+
+  // Personal Score Strip
+  $('#personScoreStrip').innerHTML = `
+    <div class="sc-box primary">
+      <div class="lbl"><span>Tổng điểm TVBH</span><span>/ 100</span></div>
+      <div class="v">${fmt(sc.totalScore)}</div>
+      <div class="sub">TB nhóm: <b>${fmt(A.tot.avgTotalScore)}</b></div>
+    </div>
+    <div class="sc-box">
+      <div class="lbl"><span>Điểm Online</span><span style="color:var(--g-online)">× 60</span></div>
+      <div class="v" style="color:var(--g-online)">${fmt(sc.scoreOnline)}</div>
+      <div class="sub">Nhịp Online: <b>${Math.round(sc.paceOnline*100)}%</b></div>
+    </div>
+    <div class="sc-box">
+      <div class="lbl"><span>Điểm Offline</span><span style="color:var(--g-field)">× 40</span></div>
+      <div class="v" style="color:var(--g-field)">${fmt(sc.scoreOffline)}</div>
+      <div class="sub">Nhịp Offline: <b>${Math.round(sc.paceOffline*100)}%</b></div>
+    </div>
+    <div class="sc-box">
+      <div class="lbl"><span>Hiệu suất 60/40</span></div>
+      <div class="v">${fmt(sc.eff6040 * 100)}%</div>
+      <div class="sub">TB nhóm: ${fmt(A.tot.avgEff6040 * 100)}%</div>
+    </div>
+    <div class="sc-box">
+      <div class="lbl"><span>Hiệu suất 50/50</span></div>
+      <div class="v">${fmt(sc.eff5050 * 100)}%</div>
+      <div class="sub">TB nhóm: ${fmt(A.tot.avgEff5050 * 100)}%</div>
+    </div>
+  `;
+
+  // Personal 12 KPI Breakdown Table
+  $('#personPacePill').innerHTML = paceText(A.tot.meta);
+  $('#personKpiTable').innerHTML = `
+    <thead>
+      <tr class="cols">
+        <th>Chỉ tiêu</th>
+        <th>Nhóm</th>
+        <th>Trọng số</th>
+        <th>CT kỳ</th>
+        <th>TH</th>
+        <th>% NHỊP</th>
+        <th>CÒN</th>
+        <th>Điểm đạt</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${sc.items.map(it => `
+        <tr>
+          <td><b>${esc(it.sp.name)}</b></td>
+          <td><span class="gtag"><i style="background:var(--g-${it.sp.group === 'online' ? 'online' : 'field'})"></i>${it.sp.group === 'online' ? 'Online' : 'Offline'}</span></td>
+          <td>${it.sp.weight}đ</td>
+          <td>${fmt(it.ct)}</td>
+          <td class="tot">${fmt(it.th)}</td>
+          <td><span class="badge-pct ${pctClass(it.pace)}">${Math.round(it.pace*100)}%</span></td>
+          <td class="${it.rem ? '' : 'z'}">${it.rem ? fmtInt(it.rem) : '0'}</td>
+          <td class="scr">${fmt(it.pts)}</td>
+        </tr>
+      `).join('')}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="2">Tổng điểm TVBH</td>
+        <td>100đ</td>
+        <td>—</td>
+        <td>—</td>
+        <td>60/40: ${fmt(sc.eff6040*100)}%</td>
+        <td>50/50: ${fmt(sc.eff5050*100)}%</td>
+        <td class="scr">${fmt(sc.totalScore)}</td>
+      </tr>
+    </tfoot>`;
 
   // KPIs vs team average
   const nM = ms.length || 1;
@@ -1739,7 +2251,6 @@ function renderPerson(){
     </div>`
   ].join('');
 
-  // chart
   const td = trendDays();
   $('#pTrendSub').textContent = S.mode === 'day' ? `14 ngày đến ${dm(S.date)} · bấm cột để mở ngày đó` : `${td.length} ngày`;
   legend('#personLegend', false);
@@ -1749,11 +2260,9 @@ function renderPerson(){
     requestAnimationFrame(() => document.querySelector(`#hist details[data-day="${d}"]`)?.scrollIntoView({behavior:'smooth', block:'center'}));
   }});
 
-  // compare cats
   $('#pCatSub').textContent = `${periodLabel()} · vạch đen = trung bình mỗi thành viên`;
   renderCats('#personCats', a.vals, avgVals);
 
-  // history
   const hd = td.slice().reverse();
   const reported = hd.filter(d => recOf(me.code, d)).length;
   $('#histSub').textContent = `${reported}/${hd.length} ngày có báo cáo · mới nhất ở trên`;
@@ -1801,7 +2310,6 @@ function openPerson(code, day){
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; S.tab = b.dataset.tab; S.openDay = null; render(); });
 $('#modeSeg').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; S.mode = b.dataset.mode; S.openDay = null; render(); });
 
-// Dynamic Team / Scope Switcher
 $('#scopeSeg').addEventListener('click', e => {
   const b = e.target.closest('[data-scope]');
   if (!b) return;
@@ -1809,7 +2317,6 @@ $('#scopeSeg').addEventListener('click', e => {
   render();
 });
 
-// Heatmap mode toggle
 $('#heatModeSeg').addEventListener('click', e => {
   const b = e.target.closest('[data-heat]'); if (!b) return;
   S.heatMode = b.dataset.heat;
@@ -1817,7 +2324,6 @@ $('#heatModeSeg').addEventListener('click', e => {
   persist();
 });
 
-// Category & Ad Budget Filters
 $('#catTabs').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]'); if (!b) return;
   S.catFilter = b.dataset.cat;
@@ -1826,20 +2332,20 @@ $('#catTabs').addEventListener('click', e => {
   persist();
 });
 
-$('#singleMetricSelect').addEventListener('change', e => {
-  const val = e.target.value;
-  if (val){
-    S.catFilter = val;
-    renderTable(members(), agg(members(), period()));
-    persist();
-  } else {
-    S.catFilter = 'all';
-    renderTable(members(), agg(members(), period()));
-    persist();
-  }
+$('#kpiSubSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-ksub]'); if (!b) return;
+  S.kpiSub = b.dataset.ksub;
+  renderTable(members(), agg(members(), period()));
+  persist();
 });
 
-// Click on KPI Budget Card scrolls to budget table!
+$('#singleMetricSelect').addEventListener('change', e => {
+  const val = e.target.value;
+  S.catFilter = val || 'all';
+  renderTable(members(), agg(members(), period()));
+  persist();
+});
+
 document.addEventListener('click', e => {
   if (e.target.closest('#kpiBudgetCard')){
     S.catFilter = 'budget';
@@ -1849,11 +2355,28 @@ document.addEventListener('click', e => {
   }
 });
 
+// Day navigation
 $('#prevDay').onclick = () => { S.date = addDays(S.date, -1); S.openDay = null; render(); };
 $('#nextDay').onclick = () => { if (S.date < todayIso()){ S.date = addDays(S.date, 1); S.openDay = null; render(); } };
 $('#btnToday').onclick = () => { S.date = todayIso(); S.openDay = null; render(); };
 $('#dayPill').addEventListener('click', e => { const i = $('#dayInput'); if (i.showPicker){ try { i.showPicker(); e.preventDefault(); } catch(_){} } });
 $('#dayInput').addEventListener('change', e => { if (e.target.value){ S.date = e.target.value; S.openDay = null; render(); } });
+
+// Week navigation
+$('#prevWeek').onclick = () => { S.weekStart = addDays(S.weekStart, -7); render(); };
+$('#nextWeek').onclick = () => { const curW = mondayOf(todayIso()); if (S.weekStart < curW){ S.weekStart = addDays(S.weekStart, 7); render(); } };
+$('#btnThisWeek').onclick = () => { S.weekStart = mondayOf(todayIso()); render(); };
+$('#weekPill').addEventListener('click', e => { const i = $('#weekInput'); if (i.showPicker){ try { i.showPicker(); e.preventDefault(); } catch(_){} } });
+$('#weekInput').addEventListener('change', e => { if (e.target.value){ S.weekStart = mondayOf(e.target.value); render(); } });
+
+// Month navigation
+$('#prevMonth').onclick = () => { S.monthYm = shiftMonth(S.monthYm, -1); render(); };
+$('#nextMonth').onclick = () => { const curYm = todayIso().slice(0, 7); if (S.monthYm < curYm){ S.monthYm = shiftMonth(S.monthYm, 1); render(); } };
+$('#btnThisMonth').onclick = () => { S.monthYm = todayIso().slice(0, 7); render(); };
+$('#monthPill').addEventListener('click', e => { const i = $('#monthInput'); if (i.showPicker){ try { i.showPicker(); e.preventDefault(); } catch(_){} } });
+$('#monthInput').addEventListener('change', e => { if (e.target.value){ S.monthYm = e.target.value; render(); } });
+
+// Range navigation
 $('#preset').addEventListener('change', e => { S.preset = e.target.value; applyPreset(S.preset); });
 $('#fromInput').addEventListener('change', e => { if (!e.target.value) return; S.from = e.target.value; if (S.from > S.to) S.to = S.from; S.preset = 'custom'; render(); });
 $('#toInput').addEventListener('change', e => { if (!e.target.value) return; S.to = e.target.value; if (S.to < S.from) S.from = S.to; S.preset = 'custom'; render(); });
@@ -1889,7 +2412,6 @@ document.addEventListener('keydown', e => {
 });
 
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => D.raw.length && renderControls(), 150); });
-// tự đồng bộ mỗi 5 phút khi tab đang mở
 setInterval(() => { if (document.visibilityState === 'visible') load(); }, 5 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && D.loadedAt && Date.now() - D.loadedAt > 120000) load(); });
 
