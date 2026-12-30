@@ -900,17 +900,21 @@ function syncWeeklyTargetsFromSheet(rows){
     const n = parseFloat(s);
     return isFinite(n) ? n : 0;
   };
+  // Nếu KPI_TUAN đang hiển thị Tuần 5 (0.5 định mức), cần quy đổi về 1.0 định mức tuần chuẩn
+  const isWeek5 = String(rows[1]?.[3] ?? '').trim() === '5' || rows[1]?.some(c => /tuần\s*5/i.test(String(c)));
+  const normFactor = isWeek5 ? 0.5 : 1.0;
+
   const rOnline = rows.find(r => /^1$/.test(String(r[0]||'').trim()) && parseKpiNum(r[3]) > 0);
   const rOffline = rows.slice(30).find(r => /^1$/.test(String(r[0]||'').trim()) && parseKpiNum(r[3]) > 0);
   if (rOnline){
     for (let i = 0; i < 6; i++){
-      const ct = parseKpiNum(rOnline[3 + i*4]);
+      const ct = parseKpiNum(rOnline[3 + i*4]) / normFactor;
       if (ct > 0) KPI_SPECS[i].weekCt = ct;
     }
   }
   if (rOffline){
     for (let i = 0; i < 6; i++){
-      const ct = parseKpiNum(rOffline[3 + i*4]);
+      const ct = parseKpiNum(rOffline[3 + i*4]) / normFactor;
       if (ct > 0) KPI_SPECS[6 + i].weekCt = ct;
     }
   }
@@ -1182,19 +1186,29 @@ function trendDays(){
 function periodScoringMeta(){
   const days = period();
   const t = todayIso();
-  const totalDays = days.length;
+  let totalDays = days.length;
   let elapsed = 0;
   if (days[totalDays - 1] < t) elapsed = totalDays;
   else if (days[0] > t) elapsed = 0;
   else elapsed = dayDiff(days[0], t) + 1;
 
-  const progress = totalDays > 0 ? Math.max(0, Math.min(1, elapsed / totalDays)) : 0;
-
   let ctFactor = totalDays / 7;
   let hasWeek5Half = false;
-  if (S.mode === 'month'){
+
+  const isRangeMonth = S.mode === 'range' && S.from && S.to &&
+    S.from.slice(8, 10) === '01' && S.from.slice(0, 7) === S.to.slice(0, 7) &&
+    (S.preset === 'month' || S.preset === 'lastmonth' || S.to === t || S.to === monthEndOf(S.from.slice(0, 7)));
+
+  if (S.mode === 'month' || isRangeMonth){
+    const ym = (S.mode === 'month' ? S.monthYm : S.from.slice(0, 7));
+    const fullMonthDays = range(monthStartOf(ym), monthEndOf(ym)).length;
+    totalDays = fullMonthDays;
+    const mEnd = monthEndOf(ym);
+    if (mEnd < t) elapsed = fullMonthDays;
+    else if (monthStartOf(ym) > t) elapsed = 0;
+    else elapsed = dayDiff(monthStartOf(ym), t) + 1;
     // Tuần 5 tính 0,5 định mức nếu có (tháng > 28 ngày => 4.5, ngược lại 4.0)
-    hasWeek5Half = totalDays > 28;
+    hasWeek5Half = fullMonthDays > 28;
     ctFactor = hasWeek5Half ? 4.5 : 4.0;
   } else if (S.mode === 'week'){
     ctFactor = 1.0;
@@ -1202,6 +1216,7 @@ function periodScoringMeta(){
     ctFactor = 1 / 7;
   }
 
+  const progress = totalDays > 0 ? Math.max(0, Math.min(1, elapsed / totalDays)) : 0;
   return {totalDays, elapsed, progress, ctFactor, hasWeek5Half};
 }
 
